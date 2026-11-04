@@ -1,0 +1,45 @@
+{
+  "id": "ev_f156f4871712836c6f2b0f6c5961b4695ae0afd4adef91d909c7d64fa7d4062d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x26d55e0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x26d55e0",
+    "function": "FUN_026d55e0",
+    "pseudo_code": "\r\nvoid FUN_026d55e0(undefined8 *param_1)\r\n\r\n{\r\n  char cVar1;\r\n  undefined1 uVar2;\r\n  undefined4 uVar3;\r\n  int iVar4;\r\n  longlong lVar5;\r\n  undefined8 uVar6;\r\n  undefined1 auStack_c8 [32];\r\n  undefined1 local_a8;\r\n  undefined1 local_a0;\r\n  undefined1 local_98;\r\n  longlong *local_80;\r\n  undefined8 local_78;\r\n  longlong local_70;\r\n  longlong *local_68;\r\n  undefined1 *local_60;\r\n  longlong *local_58;\r\n  undefined8 local_50;\r\n  char local_41;\r\n  undefined8 local_40;\r\n  undefined8 uStack_38;\r\n  undefined8 uStack_30;\r\n  undefined8 uStack_28;\r\n  undefined8 uStack_20;\r\n  \r\n  local_60 = auStack_c8;\r\n  local_80 = (longlong *)0x0;\r\n  local_68 = (longlong *)0x0;\r\n  local_70 = 0;\r\n  local_50 = 0;\r\n  FUN_025bca90(param_1);\r\n  uVar3 = FUN_0040a2d0(1000000);\r\n  *(undefined4 *)(param_1 + 0xbe) = uVar3;\r\n  if (param_1[0x92] == 0) {\r\n    lVar5 = FUN_021c63e0(PTR_PTR_026cfb10,1);\r\n    if (lVar5 == 0) {\r\n      lVar5 = 0;\r\n    }\r\n    else {\r\n      lVar5 = lVar5 + 0x208;\r\n    }\r\n    FUN_0041ad30(param_1 + 0x92,lVar5);\r\n  }\r\n  FUN_0119c3c0(param_1,1);\r\n  lVar5 = FUN_010c4890(PTR_PTR_010ba5d0,1);\r\n  if (lVar5 == 0) {\r\n    lVar5 = 0;\r\n  }\r\n  else {\r\n    lVar5 = lVar5 + 0x30;\r\n  }\r\n  FUN_0041ad30(param_1 + 0xad,lVar5);\r\n  cVar1 = FUN_025bc870(*param_1,0,0,1);\r\n  if (cVar1 == '\\0') {\r\n    cVar1 = FUN_00c30b70();\r\n    if (cVar1 == '\\0') goto LAB_026d57bf;\r\n    local_40 = 0;\r\n    uStack_38 = 0;\r\n    uStack_30 = 0;\r\n    uStack_28 = 0;\r\n    uStack_20 = 0;\r\n    local_a8 = 0;\r\n    local_a0 = 0;\r\n    local_98 = 0;\r\n    FUN_010d2bf0(&local_40,L\"~snapshot\",6,PTR_DAT_02f70810);\r\n    lVar5 = FUN_010c6aa0(PTR_PTR_010bd828,1,&local_40);\r\n    if (lVar5 == 0) {\r\n      lVar5 = 0;\r\n    }\r\n    else {\r\n      lVar5 = lVar5 + 0x50;\r\n    }\r\n    FUN_0041ad30(&local_50,lVar5);\r\n    FUN_00415dd0(&local_40,PTR_DAT_010bd468);\r\n    FUN_0041ad80(&local_68,param_1[0xad],&DAT_026d5cdc);\r\n    local_78 = local_50;\r\n    FUN_010c4650(PTR_PTR_010ba910,&local_70,&local_78,0);\r\n    (**(code **)(*local_68 + 0x80))(local_68,local_70);\r\n  }\r\n  else {\r\nLAB_026d57bf:\r\n    FUN_0041ad80(&local_80,param_1[0xad],&DAT_026d5cdc);\r\n    lVar5 = FUN_010bf870(PTR_PTR_010ba910,1);\r\n    if (lVar5 == 0) {\r\n      lVar5 = 0;\r\n    }\r\n    else {\r\n      lVar5 = lVar5 + 0x30;\r\n    }\r\n    (**(code **)(*local_80 + 0x80))(local_80,lVar5);\r\n  }\r\n  *(undefined1 *)((longlong)param_1 + 0x571) = 1;\r\n  *(undefined1 *)(param_1 + 0xae) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x572) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x573) = 0;\r\n  *(undefined4 *)((longlong)param_1 + 0x574) = 0;\r\n  local_a8 = 0;\r\n  lVar5 = FUN_0112a160(PTR_PTR_0111d690,1,1,1);\r\n  if (lVar5 == 0) {\r\n    lVar5 = 0;\r\n  }\r\n  else {\r\n    lVar5 = lVar5 + 0x50;\r\n  }\r\n  FUN_0041ad30(param_1 + 0xac,lVar5);\r\n  if (param_1[0xaf] == 0) {\r\n    lVar5 = FUN_01170950(PTR_PTR_01166e60,1,0x10);\r\n    if (lVar5 == 0) {\r\n      lVar5 = 0;\r\n    }\r\n    else {\r\n      lVar5 = lVar5 + 0x40;\r\n    }\r\n    FUN_0041ad30(param_1 + 0xaf,lVar5);\r\n  }\r\n  cVar1 = FUN_00492980(L\"RESTRICTED\");\r\n  if (cVar1 != '\\0') {\r\n    cVar1 = FUN_011f0d80(L\"RESTRICTED\",&local_41,0);\r\n    if (cVar1 == '\\0' || local_41 != '\\0') {\r\n      uVar2 = 1;\r\n      goto LAB_026d590e;\r\n    }\r\n  }\r\n  uVar2 = 0;\r\nLAB_026d590e:\r\n  *(undefined1 *)((longlong)param_1 + 0x385) = uVar2;\r\n  *(undefined1 *)((longlong)param_1 + 0x5c2) = 0;\r\n  *(undefined1 *)(param_1 + 0xb0) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x60b) = 1;\r\n  if (param_1[0xb1] == 0) {\r\n    uVar6 = FUN_005c8e60(PTR_PTR_00583848,1);\r\n    param_1[0xb1] = uVar6;\r\n  }\r\n  if (param_1[0xb2] == 0) {\r\n    uVar6 = FUN_00a34ca0(PTR_PTR_00a32418,1);\r\n    param_1[0xb2] = uVar6;\r\n  }\r\n  *(undefined1 *)(param_1[0xb2] + 0x80) = 0;\r\n  *(undefined1 *)(param_1 + 0xb3) = 0;\r\n  if (param_1[0xb4] == 0) {\r\n    uVar6 = FUN_00a34ca0(PTR_PTR_00a32418,1);\r\n    param_1[0xb4] = uVar6;\r\n  }\r\n  *(undefined1 *)(param_1 + 0xb5) = 0;\r\n  uVar3 = FUN_026d5050(*param_1);\r\n  FUN_00c1d9e0(param_1,uVar3);\r\n  iVar4 = FUN_00c1dc80(param_1);\r\n  if (iVar4 < 2) {\r\n    FUN_00c1dc90(param_1,3);\r\n  }\r\n  else {\r\n    FUN_00c1dc90(param_1,2);\r\n  }\r\n  *(undefined1 *)(param_1 + 0xb8) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x5c3) = 4;\r\n  *(undefined1 *)((longlong)param_1 + 0x5c4) = 1;\r\n  FUN_025c2aa0(param_1,1);\r\n  *(undefined1 *)((longlong)param_1 + 0x5c5) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x5c6) = 0;\r\n  *(undefined4 *)(param_1 + 0xb9) = 2;\r\n  local_58 = param_1 + 0x15;\r\n  if (*local_58 == 0) {\r\n    FUN_0119e6a0(param_1,L\"GlobalOptions.xml\");\r\n  }\r\n  FUN_00412940(param_1 + 0xb6);\r\n  FUN_00412940(param_1 + 0xb7);\r\n  FUN_00412940(param_1 + 0xba);\r\n  FUN_00412940(param_1 + 0xbb);\r\n  *(undefined1 *)((longlong)param_1 + 0x5e4) = DAT_026d5d40;\r\n  *(undefined1 *)((longlong)param_1 + 0x60a) = 1;\r\n  *(undefined1 *)(param_1 + 0xab) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x5e5) = 0;\r\n  *(undefined4 *)((longlong)param_1 + 0x5f4) = 0x104;\r\n  *(undefined1 *)(param_1 + 0x70) = 1;\r\n  *(undefined1 *)((longlong)param_1 + 0x5e6) = 0;\r\n  *(undefined1 *)((longlong)param_1 + 0x609) = 0;\r\n  FUN_00412940(param_1 + 0xbd);\r\n  *(undefined1 *)((longlong)param_1 + 0x60c) = 0;\r\n  *(undefined1 *)(param_1 + 0xbf) = 0;\r\n  FUN_025bf290(param_1,(ulonglong)param_1[0x42] < 5);\r\n  FUN_025c1a00(param_1,0x1b);\r\n  *(undefined4 *)((longlong)param_1 + 0x37c) = 0xe;\r\n  FUN_026d53c0(auStack_c8);\r\n  FUN_0041acf0(&local_80);\r\n  FUN_004163d0(&local_70,PTR_DAT_00c524e8,2);\r\n  FUN_0041acf0(&local_50);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_026d55e0(undefined8 *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_026d55e0 from the Deep engine (192 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x26d55e0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

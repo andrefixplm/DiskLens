@@ -1,0 +1,45 @@
+{
+  "id": "ev_fc2544dd99238d456f7928ecbea79d8eaae9a14889577ef956aab7ee94fa088e",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x119bc90"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x119bc90",
+    "function": "FUN_0119bc90",
+    "pseudo_code": "\r\nvoid FUN_0119bc90(longlong param_1,longlong param_2)\r\n\r\n{\r\n  char cVar1;\r\n  longlong lVar2;\r\n  undefined8 uVar3;\r\n  undefined1 auStack_68 [40];\r\n  undefined1 *local_40;\r\n  undefined8 local_30;\r\n  undefined4 local_28;\r\n  longlong *local_20 [2];\r\n  \r\n  local_40 = auStack_68;\r\n  local_20[0] = (longlong *)0x0;\r\n  FUN_004157b0(&local_30,PTR_DAT_00691718);\r\n  if (param_2 != param_1) {\r\n    FUN_0119bf50(param_1);\r\n    cVar1 = FUN_0040f940(param_2,PTR_PTR_011849a0);\r\n    if (cVar1 == '\\0') {\r\n      FUN_005c3510(param_1,param_2);\r\n    }\r\n    else {\r\n      FUN_0119fc80(param_1,param_2,1);\r\n      local_20[0] = (longlong *)0x0;\r\n      lVar2 = FUN_0040f960(param_2,PTR_PTR_011849a0);\r\n      (**(code **)(**(longlong **)(lVar2 + 0x148) + 0x48))(*(longlong **)(lVar2 + 0x148),local_20);\r\n      while( true ) {\r\n        cVar1 = (**(code **)(*local_20[0] + 0x20))(local_20[0]);\r\n        if (cVar1 == '\\0') break;\r\n        (**(code **)(*local_20[0] + 0x28))(local_20[0],&local_30);\r\n        (**(code **)(**(longlong **)(param_1 + 0x148) + 0x338))\r\n                  (*(longlong **)(param_1 + 0x148),local_30,local_28);\r\n      }\r\n      FUN_0041acf0(local_20);\r\n      uVar3 = FUN_0040f960(param_2,PTR_PTR_011849a0);\r\n      FUN_0119be30(param_1,uVar3);\r\n    }\r\n    FUN_0119bfa0(param_1);\r\n  }\r\n  FUN_00415dd0(&local_30,PTR_DAT_00691718);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_0119bc90(longlong param_1,longlong param_2);"
+  },
+  "summary": "Pseudo-C for FUN_0119bc90 from the Deep engine (44 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x119bc90"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

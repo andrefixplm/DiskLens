@@ -1,0 +1,63 @@
+{
+  "id": "ev_c34cfd8792e6447b2dda6145a81b015202aad41b0359eba375bc7f8855d2f2cb",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_bytes_find",
+  "params": {
+    "encoding": "both",
+    "limit": 10,
+    "offset": 0,
+    "path": "C:\\PORTABLES\\TreeSizeFreePortable\\App\\TreeSizeFree\\TreeSizeFree.exe",
+    "pattern": null,
+    "text": "AllocatedSize"
+  },
+  "result": {
+    "file_size": 60945496,
+    "limit": 10,
+    "match_cap_reached": false,
+    "matches": [],
+    "native_container": "pe",
+    "offset": 0,
+    "path": "C:\\PORTABLES\\TreeSizeFreePortable\\App\\TreeSizeFree\\TreeSizeFree.exe",
+    "searched_for": [
+      {
+        "kind": "utf8",
+        "length": 13
+      },
+      {
+        "kind": "utf16le",
+        "length": 26
+      }
+    ],
+    "total_matches": 0
+  },
+  "summary": "0 match(es) for utf8 + utf16le in TreeSizeFree.exe.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "file_bytes_only",
+      "message": "The file's bytes are searched as stored: compressed, encrypted or packed regions and data built at run time are not seen, so no match is not proof of absence."
+    },
+    {
+      "code": "unmapped_regions",
+      "message": "Matches in headers, overlays or debug data that are not loaded into memory have no virtual address."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [],
+  "links": []
+}

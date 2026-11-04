@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "default_cluster_size",
+      "group": "scanner",
+      "value": 4096,
+      "unit": "bytes",
+      "source": "function 0xc2a6b0"
+    },
+    {
+      "name": "volume_cache_ttl_ms",
+      "group": "scanner",
+      "value": 2000,
+      "unit": "ms",
+      "source": "function 0xc2a6b0"
+    },
+    {
+      "name": "maximum_threads",
+      "group": "scanner",
+      "value": 2,
+      "unit": "threads",
+      "source": "function 0x26d55e0"
+    },
+    {
+      "name": "thread_priority",
+      "group": "scanner",
+      "value": 2,
+      "unit": "level",
+      "source": "function 0x26d55e0"
+    },
+    {
+      "name": "max_path_threshold",
+      "group": "scanner",
+      "value": 260,
+      "unit": "chars",
+      "source": "function 0x26d55e0"
+    },
+    {
+      "name": "mru_maximum",
+      "group": "scanner",
+      "value": 16,
+      "unit": "entries",
+      "source": "function 0x26d55e0"
+    },
+    {
+      "name": "scale_base_units",
+      "group": "scanner",
+      "value": 1000000,
+      "unit": "units",
+      "source": "function 0x26d55e0"
+    },
+    {
+      "name": "scan_batch_limit",
+      "group": "scanner",
+      "value": 10000,
+      "unit": "items",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "update_interval_ms",
+      "group": "scanner",
+      "value": 30000,
+      "unit": "ms",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "ssh_timeout_ms",
+      "group": "scanner",
+      "value": 60000,
+      "unit": "ms",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "size_unit",
+      "group": "formatting",
+      "value": 5,
+      "unit": "mode",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "decimals",
+      "group": "formatting",
+      "value": 1,
+      "unit": "digits",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "bold_factor",
+      "group": "tree",
+      "value": 15,
+      "unit": "percent",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "line_height",
+      "group": "tree",
+      "value": 27,
+      "unit": "px",
+      "source": "function 0x26d55e0"
+    },
+    {
+      "name": "base_line_height",
+      "group": "tree",
+      "value": 22,
+      "unit": "px",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "indicator_bar_color_1",
+      "group": "tree",
+      "value": 13432063,
+      "unit": "bgr_u32",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "indicator_bar_color_2",
+      "group": "tree",
+      "value": 52479,
+      "unit": "bgr_u32",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "indicator_color_high_1",
+      "group": "tree",
+      "value": 16719904,
+      "unit": "bgr_u32",
+      "source": "function 0x25bdd20"
+    },
+    {
+      "name": "indicator_color_high_2",
+      "group": "tree",
+      "value": 10485760,
+      "unit": "bgr_u32",
+      "source": "function 0x25bdd20"
+    },
+    {
+      "name": "export_font_size",
+      "group": "formatting",
+      "value": 32,
+      "unit": "pt",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "sort_column_id",
+      "group": "tree",
+      "value": 3,
+      "unit": "column_id",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "treemap_2d_min_size",
+      "group": "treemap",
+      "value": 20,
+      "unit": "px",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "treemap_cell_padding",
+      "group": "treemap",
+      "value": 3,
+      "unit": "px",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "treemap_border_width",
+      "group": "treemap",
+      "value": 1,
+      "unit": "px",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "chart_free_space_color",
+      "group": "charts",
+      "value": 12583104,
+      "unit": "bgr_u32",
+      "source": "function 0x25bca90"
+    },
+    {
+      "name": "age_interval_days_1",
+      "group": "age_buckets",
+      "value": 1,
+      "unit": "days",
+      "source": "function 0x188d410"
+    },
+    {
+      "name": "age_interval_days_2",
+      "group": "age_buckets",
+      "value": 7,
+      "unit": "days",
+      "source": "function 0x188d410"
+    },
+    {
+      "name": "age_interval_days_3",
+      "group": "age_buckets",
+      "value": 30,
+      "unit": "days",
+      "source": "function 0x188d410"
+    },
+    {
+      "name": "age_interval_days_4",
+      "group": "age_buckets",
+      "value": 182,
+      "unit": "days",
+      "source": "function 0x188d410"
+    },
+    {
+      "name": "age_interval_days_5",
+      "group": "age_buckets",
+      "value": 365,
+      "unit": "days",
+      "source": "function 0x188d410"
+    },
+    {
+      "name": "age_interval_days_6",
+      "group": "age_buckets",
+      "value": 730,
+      "unit": "days",
+      "source": "function 0x188d410"
+    },
+    {
+      "name": "col_name_width",
+      "group": "columns",
+      "value": 335,
+      "unit": "px",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "col_size_width",
+      "group": "columns",
+      "value": 100,
+      "unit": "px",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "col_allocated_width",
+      "group": "columns",
+      "value": 100,
+      "unit": "px",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "col_files_width",
+      "group": "columns",
+      "value": 80,
+      "unit": "px",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "col_folders_width",
+      "group": "columns",
+      "value": 80,
+      "unit": "px",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "col_percent_parent_width",
+      "group": "columns",
+      "value": 85,
+      "unit": "px",
+      "source": "function 0x24da900"
+    },
+    {
+      "name": "col_last_modified_width",
+      "group": "columns",
+      "value": 100,
+      "unit": "px",
+      "source": "function 0x24da900"
+    }
+  ]
+}

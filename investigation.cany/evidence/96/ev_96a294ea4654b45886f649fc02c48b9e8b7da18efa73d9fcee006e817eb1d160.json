@@ -1,0 +1,45 @@
+{
+  "id": "ev_96a294ea4654b45886f649fc02c48b9e8b7da18efa73d9fcee006e817eb1d160",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x119e6a0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x119e6a0",
+    "function": "FUN_0119e6a0",
+    "pseudo_code": "\r\nvoid FUN_0119e6a0(longlong param_1,undefined8 param_2)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  undefined8 local_30;\r\n  undefined8 local_28;\r\n  undefined8 local_20 [2];\r\n  longlong local_10;\r\n  \r\n  local_30 = 0;\r\n  local_28 = 0;\r\n  local_20[0] = 0;\r\n  local_10 = 0;\r\n  iVar2 = FUN_0047ff00(param_2,*(undefined8 *)(param_1 + 0xa8));\r\n  if (iVar2 != 0) {\r\n    FUN_00482c50(&local_10,param_2);\r\n    if (local_10 == 0) {\r\n      FUN_0125ab40(PTR_LAB_01254e60,&local_10);\r\n      FUN_0116b020(local_20,local_10,param_2);\r\n      cVar1 = FUN_012273b0(local_20[0]);\r\n      if (cVar1 == '\\0') {\r\n        FUN_0116d020(&local_10);\r\n        FUN_004911b0(&local_30,local_10);\r\n        FUN_00414ba0(param_1 + 0xa8,local_30,param_2);\r\n      }\r\n      else {\r\n        FUN_0116b020(&local_28,local_10,param_2);\r\n        FUN_00412fd0(param_1 + 0xa8,local_28);\r\n      }\r\n    }\r\n    else {\r\n      FUN_00412fd0(param_1 + 0xa8,param_2);\r\n    }\r\n    FUN_0119c110(param_1);\r\n  }\r\n  FUN_00412a20(&local_30,3);\r\n  FUN_00412940(&local_10);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_0119e6a0(longlong param_1,undefined8 param_2);"
+  },
+  "summary": "Pseudo-C for FUN_0119e6a0 from the Deep engine (42 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x119e6a0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

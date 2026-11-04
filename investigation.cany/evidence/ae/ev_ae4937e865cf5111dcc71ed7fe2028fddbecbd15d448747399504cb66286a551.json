@@ -1,0 +1,49 @@
+{
+  "id": "ev_ae4937e865cf5111dcc71ed7fe2028fddbecbd15d448747399504cb66286a551",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 20,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "GetCompressedFileSize"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x32053c6",
+        "references": [],
+        "section": ".idata",
+        "text": "GetCompressedFileSizeW"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings match \"GetCompressedFileSize\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

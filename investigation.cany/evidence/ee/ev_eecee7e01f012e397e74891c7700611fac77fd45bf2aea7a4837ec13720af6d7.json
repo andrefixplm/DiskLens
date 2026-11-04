@@ -1,0 +1,45 @@
+{
+  "id": "ev_eecee7e01f012e397e74891c7700611fac77fd45bf2aea7a4837ec13720af6d7",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0xc2a6b0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0xc2a6b0",
+    "function": "FUN_00c2a6b0",
+    "pseudo_code": "\r\nundefined8 FUN_00c2a6b0(undefined8 param_1,char param_2,undefined8 param_3)\r\n\r\n{\r\n  undefined1 *puVar1;\r\n  char cVar2;\r\n  longlong lVar3;\r\n  undefined8 uVar4;\r\n  undefined8 local_res8;\r\n  undefined1 auStack_78 [32];\r\n  undefined8 local_58;\r\n  undefined8 local_50;\r\n  undefined8 local_48;\r\n  undefined8 local_38;\r\n  undefined1 *local_30;\r\n  undefined8 local_28;\r\n  longlong local_20;\r\n  \r\n  local_30 = auStack_78;\r\n  local_38 = 0;\r\n  local_28 = 0;\r\n  local_res8 = param_1;\r\n  puVar1 = auStack_78;\r\n  if (param_2 != '\\0') {\r\n    local_res8 = FUN_0040fe10(param_1,param_2);\r\n    puVar1 = local_30;\r\n  }\r\n  local_30 = puVar1;\r\n  local_20 = FUN_0040f490(PTR_DAT_00c2a518,1);\r\n  if (local_20 == 0) {\r\n    lVar3 = 0;\r\n  }\r\n  else {\r\n    lVar3 = local_20 + 0x10;\r\n  }\r\n  FUN_0041ad30(&local_28,lVar3);\r\n  *(undefined8 *)(local_20 + 0x18) = local_res8;\r\n  local_58 = 0;\r\n  local_50 = 0;\r\n  local_48 = 0x1000;\r\n  FUN_00c2c220(local_res8,0,0,0);\r\n  if (local_20 == 0) {\r\n    lVar3 = 0;\r\n  }\r\n  else {\r\n    lVar3 = local_20 + 0x20;\r\n  }\r\n  local_58 = CONCAT44(local_58._4_4_,2000);\r\n  local_50 = CONCAT71(local_50._1_7_,1);\r\n  lVar3 = FUN_012f5860(PTR_PTR_012f50a8,1,lVar3,1);\r\n  if (lVar3 == 0) {\r\n    lVar3 = 0;\r\n  }\r\n  else {\r\n    lVar3 = lVar3 + 0x58;\r\n  }\r\n  FUN_0041ad30(*(longlong *)(local_20 + 0x18) + 0xb8,lVar3);\r\n  cVar2 = FUN_0116b040(param_3);\r\n  if (cVar2 == '\\0') {\r\n    FUN_00414ba0(&local_38,\r\n                 L\"The parameter pDrive of TVolumeInformation.Create must be an absolute path, but was: \"\r\n                 ,param_3);\r\n    uVar4 = FUN_012f9c70(PTR_PTR_012f8048,1,local_38);\r\n    FUN_00411970(uVar4);\r\n  }\r\n  FUN_00412fd0(*(longlong *)(local_20 + 0x18) + 0xb0,param_3);\r\n  FUN_00412940(&local_38);\r\n  FUN_0041acf0(&local_28);\r\n  if (param_2 != '\\0') {\r\n    local_res8 = FUN_0040fe50(local_res8);\r\n  }\r\n  return local_res8;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_00c2a6b0(undefined8 param_1,char param_2,undefined8 param_3);"
+  },
+  "summary": "Pseudo-C for FUN_00c2a6b0 from the Deep engine (74 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0xc2a6b0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

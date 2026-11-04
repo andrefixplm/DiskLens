@@ -1,0 +1,45 @@
+{
+  "id": "ev_8b860cde7b50b8f9495cbce9396d231350b6ee550cc1ddc2f22dc72a91e0cc6f",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x24d5b60"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x24d5b60",
+    "function": "FUN_024d5b60",
+    "pseudo_code": "\r\nundefined8 FUN_024d5b60(undefined8 param_1,char param_2)\r\n\r\n{\r\n  undefined1 *puVar1;\r\n  undefined8 local_res8;\r\n  undefined1 auStack_48 [40];\r\n  undefined1 *local_20;\r\n  \r\n  local_20 = auStack_48;\r\n  local_res8 = param_1;\r\n  puVar1 = auStack_48;\r\n  if (param_2 != '\\0') {\r\n    local_res8 = FUN_0040fe10(param_1,param_2);\r\n    puVar1 = local_20;\r\n  }\r\n  local_20 = puVar1;\r\n  FUN_024d5c00(local_res8,0,0,0);\r\n  if (param_2 != '\\0') {\r\n    local_res8 = FUN_0040fe50(local_res8);\r\n  }\r\n  return local_res8;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_024d5b60(undefined8 param_1,char param_2);"
+  },
+  "summary": "Pseudo-C for FUN_024d5b60 from the Deep engine (24 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x24d5b60"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

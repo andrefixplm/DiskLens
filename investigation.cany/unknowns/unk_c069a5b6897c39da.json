@@ -1,0 +1,18 @@
+{
+  "id": "unk_c069a5b6897c39da",
+  "revision": 2,
+  "question": "How does TreeSizeFree calculate allocated disk space (size on disk / cluster rounding) and NTFS compressed file sizes?",
+  "severity": "high",
+  "domain": "mechanics",
+  "status": "resolved",
+  "probes": [
+    "native_strings_find for GetCompressedFileSize or cluster size",
+    "native_function_pseudocode on disk space calculation functions"
+  ],
+  "evidence_for": [
+    "ev_3a24f51be2e80872c3f23cb120abc33a25ca7f8b924ead94cb51da20dd619a41",
+    "ev_73b4b7960a3395374a0799521a1c2aff18709c9adeb5b97d4314f1e803488e07"
+  ],
+  "evidence_against": [],
+  "resolution": "Default cluster size is 4096 bytes (0x1000) in TVolumeInformationBase (0xc2c220, 0xc2a6b0). Allocated space rounds non-zero logical file sizes up to the nearest multiple of cluster_size or queries GetCompressedFileSizeW (0xc2b1e0)."
+}

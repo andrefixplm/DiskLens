@@ -1,0 +1,19 @@
+{
+  "id": "unk_e27379cf42ecba1f",
+  "revision": 2,
+  "question": "What columns, sorting modes, size units, and scan thread defaults are used in the main directory tree?",
+  "severity": "medium",
+  "domain": "mechanics",
+  "status": "resolved",
+  "probes": [
+    "native_strings_find for MaximumThreads, BoldFactor, SizeUnit",
+    "native_function_pseudocode on option initialization and formatting functions"
+  ],
+  "evidence_for": [
+    "ev_fa9eb5fedba9d3494b2ff42e5c917a31ddbab002bcb9110357d658628d7b2ad2",
+    "ev_699daf5dec163be5cfdcb3853a6bb97ab8a5a4bb2d7142b8e2dcb462fc9c897b",
+    "ev_4fe4825bbbb290e67bcfbf5b7b444f11296ee2ebcfafcd75cfd988235392f51b"
+  ],
+  "evidence_against": [],
+  "resolution": "Default columns from TColumns (0x24da900) and GlobalOptions.xml: Name (335px), Size (100px), Allocated (100px, SortColumnID=3 descending), Files (80px), Folders (80px), % of Parent (85px), Last Modified (100px). SizeUnit=5 (Auto), Decimals=1, MaximumThreads=2 (0x26d55e0 / 0xc1dc90), age intervals 1, 7, 30, 182, 365, 730 days (0x188d410)."
+}

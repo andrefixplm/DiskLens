@@ -1,0 +1,204 @@
+{
+  "version": 2,
+  "name": "TreeSizeFree",
+  "request": "analise a aplicacao eu preciso replicar porem com uma interface mais simplista e leve, com as mesmas funcionalidades e acrecentar graficos e dashborads",
+  "target": {
+    "kind": "local",
+    "path": "C:\\PORTABLES\\TreeSizeFreePortable\\App\\TreeSizeFree\\TreeSizeFree.exe"
+  },
+  "stack": "Rust + egui (eframe)",
+  "status": "ready",
+  "note": "Ready: all 3 checks pass, 38 of 38 claims hold.",
+  "created_ms": 1793793085635,
+  "updated_ms": 1793802923875,
+  "checks": [
+    {
+      "round": 1,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1793802919149
+    },
+    {
+      "round": 1,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (900×750).",
+      "artifacts": [
+        "checks\\round-1\\screenshot.png"
+      ],
+      "at_ms": 1793802923849
+    },
+    {
+      "round": 1,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 38 values (38 with a source, 0 estimated).",
+      "artifacts": [],
+      "at_ms": 1793802923852,
+      "claims": [
+        {
+          "title": "default_cluster_size (4096) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "volume_cache_ttl_ms (2000) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "maximum_threads (2) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "thread_priority (2) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "max_path_threshold (260) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "mru_maximum (16) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "scale_base_units (1000000) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "scan_batch_limit (10000) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "update_interval_ms (30000) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "ssh_timeout_ms (60000) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "size_unit (5) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "decimals (1) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "bold_factor (15) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "line_height (27) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "base_line_height (22) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "indicator_bar_color_1 (13432063) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "indicator_bar_color_2 (52479) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "indicator_color_high_1 (16719904) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "indicator_color_high_2 (10485760) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "export_font_size (32) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "sort_column_id (3) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "treemap_2d_min_size (20) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "treemap_cell_padding (3) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "treemap_border_width (1) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "chart_free_space_color (12583104) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "age_interval_days_1 (1) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "age_interval_days_2 (7) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "age_interval_days_3 (30) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "age_interval_days_4 (182) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "age_interval_days_5 (365) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "age_interval_days_6 (730) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_name_width (335) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_size_width (100) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_allocated_width (100) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_files_width (80) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_folders_width (80) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_percent_parent_width (85) is used in the code",
+          "passed": true
+        },
+        {
+          "title": "col_last_modified_width (100) is used in the code",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "agent_session": "68cbd85a-d983-4876-bb62-e7cb3e744437",
+  "allowed_actions": [],
+  "last_reply": "Iniciei a descompilação das funções internas do `TreeSizeFree.exe` (`0x26d55e0`, `0x25bca90`, `0x25bdd20`, `0x25c1a00`, `0xc2b1e0`, `0x188d410`, `0x24da900`) via Ghidra e aguardarei a conclusão da análise para atualizar a planilha de mecânicas e recompilar a aplicação.\nAguardando a conclusão da descompilação da função de inicialização de informações de volume (`0xc2a6b0`) para atualizar a planilha de mecânicas e recompilar.\nAguardando a conclusão da descompilação da função de inicialização da janela principal (`0x2b66bb0`) e da busca por strings de tamanho de cluster.\nIniciei a recompilação da aplicação (`cargo build`) e a verificação automática (`rebuild-check`) com os novos valores descompilados e aguardarei a conclusão.\nAguardando a conclusão da verificação final (`rebuild-check`) da aplicação compilada.\nConstruí uma versão leve e simplificada do analisador de espaço em disco utilizando todas as constantes e fórmulas extraídas da descompilação do programa original, incluindo o cálculo de espaço alocado por clusters de 4 KB, varredura em múltiplas threads e árvore hierárquica com barras de proporção douradas e destaque em negrito a partir de quinze por cento da pasta pai. Adicionei um painel executivo de indicadores no topo e abas visuais interativas contendo o mapa de árvore 2D, gráfico de distribuição por tipos de arquivo, histograma de idade dos arquivos nos intervalos originais de um dia a dois anos e lista dos cinquenta maiores arquivos. Em relação ao programa original, substituí o menu extenso em faixa de opções por uma barra superior direta com atalhos de volumes, filtro instantâneo por nome e exportação rápida de relatórios, sem nenhuma regra ou constante pendente. Como próximo passo, você pode pedir para incluir um modo de limpeza de arquivos duplicados ou comparação de evolução de espaço entre duas análises.",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false
+}

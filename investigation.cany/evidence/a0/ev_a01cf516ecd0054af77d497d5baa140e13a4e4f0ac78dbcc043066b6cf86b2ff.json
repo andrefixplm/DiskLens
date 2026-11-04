@@ -1,0 +1,103 @@
+{
+  "id": "ev_a01cf516ecd0054af77d497d5baa140e13a4e4f0ac78dbcc043066b6cf86b2ff",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_functions_decompile",
+  "params": {
+    "addresses": [
+      "0x26d44a0",
+      "0x2b66bb0",
+      "0x25c0700",
+      "0x2b63b10",
+      "0xc1d9f0",
+      "0xbf6bf0"
+    ]
+  },
+  "result": {
+    "failed": 4,
+    "items": [
+      {
+        "error": "No function named or at 0x26d44a0",
+        "input": "0x26d44a0",
+        "ok": false
+      },
+      {
+        "error": "No function named or at 0x2b66bb0",
+        "input": "0x2b66bb0",
+        "ok": false
+      },
+      {
+        "error": "No function named or at 0x25c0700",
+        "input": "0x25c0700",
+        "ok": false
+      },
+      {
+        "error": "No function named or at 0x2b63b10",
+        "input": "0x2b63b10",
+        "ok": false
+      },
+      {
+        "entry": "0xc1d9f0",
+        "input": "0xc1d9f0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c1d9f0(int64_t rdx)\n{\n    ebx = edx;\n    sub_119e9e0(rcx, ebx);\n    if (bl != 0) {\n        *(uint8_t*)0x31548c4 = 1;\n    }\n    rsp = &arg_28;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c1d9f0(int64_t rdx)",
+        "structured": true
+      },
+      {
+        "entry": "0xbf6bf0",
+        "input": "0xbf6bf0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_bf6bf0(int64_t rcx, int64_t rdx)\n{\n    arg_28 = 0;\n    arg_30 = 0;\n    arg_48 = 0;\n    arg_38 = rbp;\n    arg_90 = rcx;\n    arg_98 = edx;\n    if (*(uint8_t*)0x3154868 != 0) {\n        if (*(uint8_t*)0x3154869 == 0) {\n            rdi = &arg_50;\n            eax = 0;\n            __asm(\"stosq [rdi]\");\n            __asm(\"stosq [rdi]\");\n            __asm(\"stosq [rdi]\");\n            sub_413060(&arg_50, arg_90);\n            eax = arg_98;\n            arg_58 = eax;\n            sub_4889a0();\n            __asm(\"movsd [rbp+0x60], xmm0\");\n            sub_bf6670(&arg_30);\n            rax = arg_30;\n            rax = *(uint64_t*)(rax);\n            (**(uint64_t*)(rax + 0x38))(arg_30, &arg_50);\n            sub_cbfaf0();\n            sub_cbd3d0(*(uint64_t*)0x2f71510, &arg_48);\n            if (arg_48 != 0) {\n                sub_cbfaf0();\n                sub_cbd3d0(*(uint64_t*)0x2f71510, &arg_28);\n                sub_412fd0(&data_3154890, arg_28);\n            }\n            sub_bf6db0();\n            *(uint8_t*)0x3154888 = 0;\n            sub_415dd0(&arg_50, *(uint64_t*)0xbf6068);\n        }\n    }\n    sub_412940(&arg_28);\n    sub_41acf0(&arg_30);\n    sub_412940(&arg_48);\n    rsp = &arg_78;\n    return rax;\n}\n",
+        "signature": "int64_t sub_bf6bf0(int64_t rcx, int64_t rdx)",
+        "structured": true
+      }
+    ],
+    "succeeded": 2
+  },
+  "summary": "Decompiled 2 of 6 functions.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "pseudo_code_inferred",
+      "message": "pseudo-C from the clean-room lifter is register-level and approximate"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 6,
+    "total": 6
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0xc1d9f0"
+    },
+    {
+      "kind": "address",
+      "value": "0xbf6bf0"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ev_c44e6a116e9395fbdeab234f70f35e44996d42b2d40a67ae119c069b15d379ee",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x25c0240"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x25c0240",
+    "function": "FUN_025c0240",
+    "pseudo_code": "\r\nvoid FUN_025c0240(longlong param_1,undefined8 param_2)\r\n\r\n{\r\n  char cVar1;\r\n  longlong lVar2;\r\n  longlong *plVar3;\r\n  undefined8 uVar4;\r\n  undefined1 auStack_98 [40];\r\n  undefined8 local_70;\r\n  longlong *local_68;\r\n  undefined8 local_60;\r\n  longlong *local_58;\r\n  longlong *local_50;\r\n  undefined8 local_48;\r\n  undefined1 *local_40;\r\n  undefined8 local_38;\r\n  undefined8 local_30;\r\n  undefined8 uStack_28;\r\n  longlong *local_20;\r\n  \r\n  local_40 = auStack_98;\r\n  local_70 = 0;\r\n  local_68 = (longlong *)0x0;\r\n  local_58 = (longlong *)0x0;\r\n  local_60 = 0;\r\n  local_50 = (longlong *)0x0;\r\n  local_48 = 0;\r\n  local_20 = (longlong *)0x0;\r\n  FUN_0119bc90(param_1,param_2);\r\n  cVar1 = FUN_0040f940(param_2,PTR_PTR_025acbc0);\r\n  if (cVar1 != '\\0') {\r\n    lVar2 = FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    (**(code **)(**(longlong **)(param_1 + 0x490) + 0x48))\r\n              (*(longlong **)(param_1 + 0x490),*(undefined8 *)(lVar2 + 0x490));\r\n    (**(code **)(**(longlong **)(param_1 + 0x4c0) + 0x260))(*(longlong **)(param_1 + 0x4c0));\r\n    lVar2 = FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    (**(code **)(**(longlong **)(param_1 + 0x4c0) + 600))\r\n              (*(longlong **)(param_1 + 0x4c0),*(undefined8 *)(lVar2 + 0x4c0));\r\n    (**(code **)(**(longlong **)(param_1 + 0x530) + 0x260))(*(longlong **)(param_1 + 0x530));\r\n    lVar2 = FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    (**(code **)(**(longlong **)(param_1 + 0x530) + 600))\r\n              (*(longlong **)(param_1 + 0x530),*(undefined8 *)(lVar2 + 0x530));\r\n    plVar3 = (longlong *)FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    (**(code **)(*plVar3 + 0x2a8))(plVar3,&local_48);\r\n    (**(code **)(**(longlong **)(param_1 + 0x388) + 0x3e0))\r\n              (*(longlong **)(param_1 + 0x388),local_48);\r\n    lVar2 = FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    (**(code **)(**(longlong **)(param_1 + 0x4a8) + 0x238))\r\n              (*(longlong **)(param_1 + 0x4a8),*(undefined8 *)(lVar2 + 0x4a8));\r\n    FUN_0041ad80(&local_50,*(undefined8 *)(param_1 + 0x2e8),&DAT_025c0674);\r\n    (**(code **)(*local_50 + 0x260))(local_50);\r\n    FUN_0041ad80(&local_58,*(undefined8 *)(param_1 + 0x2e8),&DAT_025c0674);\r\n    lVar2 = FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    FUN_0041ad80(&local_60,*(undefined8 *)(lVar2 + 0x2e8),&DAT_025c0674);\r\n    (**(code **)(*local_58 + 600))(local_58,local_60);\r\n    (**(code **)(**(longlong **)(param_1 + 0x360) + 0x58))(*(longlong **)(param_1 + 0x360));\r\n    local_38 = 0;\r\n    local_30 = 0;\r\n    uStack_28 = 0;\r\n    local_20 = (longlong *)0x0;\r\n    uVar4 = FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    FUN_025befc0(uVar4,&local_68);\r\n    (**(code **)(*local_68 + 0x18))(local_68,&local_20);\r\n    while( true ) {\r\n      cVar1 = (**(code **)(*local_20 + 0x20))(local_20);\r\n      if (cVar1 == '\\0') break;\r\n      (**(code **)(*local_20 + 0x18))(local_20,&local_38);\r\n      (**(code **)(**(longlong **)(param_1 + 0x360) + 0x40))\r\n                (*(longlong **)(param_1 + 0x360),local_38,&local_30);\r\n    }\r\n    FUN_0041acf0(&local_20);\r\n    FUN_00415dd0(&local_38,PTR_DAT_01dcf550);\r\n    plVar3 = (longlong *)FUN_0040f960(param_2,PTR_PTR_025acbc0);\r\n    (**(code **)(*plVar3 + 0x330))(plVar3,&local_70);\r\n    (**(code **)(**(longlong **)(param_1 + 0x268) + 0x88))(*(longlong **)(param_1 + 0x268),local_70)\r\n    ;\r\n  }\r\n  FUN_0041acf0(&local_70);\r\n  FUN_0041acf0(&local_68);\r\n  FUN_004163d0(&local_60,PTR_DAT_0128dfb0,3);\r\n  FUN_0041acf0(&local_48);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_025c0240(longlong param_1,undefined8 param_2);"
+  },
+  "summary": "Pseudo-C for FUN_025c0240 from the Deep engine (85 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x25c0240"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

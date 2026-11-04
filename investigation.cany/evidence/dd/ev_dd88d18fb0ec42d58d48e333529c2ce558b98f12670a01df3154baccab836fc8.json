@@ -1,0 +1,45 @@
+{
+  "id": "ev_dd88d18fb0ec42d58d48e333529c2ce558b98f12670a01df3154baccab836fc8",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x26d5060"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x26d5060",
+    "function": "FUN_026d5060",
+    "pseudo_code": "\r\nvoid FUN_026d5060(longlong param_1,undefined8 param_2)\r\n\r\n{\r\n  char cVar1;\r\n  undefined8 uVar2;\r\n  undefined1 auStack_78 [40];\r\n  longlong *local_50;\r\n  undefined8 local_48;\r\n  longlong *local_40;\r\n  undefined8 local_38;\r\n  undefined1 *local_30;\r\n  longlong local_20;\r\n  \r\n  local_30 = auStack_78;\r\n  local_48 = 0;\r\n  local_50 = (longlong *)0x0;\r\n  local_38 = 0;\r\n  local_40 = (longlong *)0x0;\r\n  FUN_0119bf50(param_1);\r\n  FUN_026d55e0(param_1);\r\n  cVar1 = FUN_0040f940(param_2,PTR_PTR_026cff70);\r\n  if (cVar1 == '\\0') {\r\n    FUN_025c0240(param_1,param_2);\r\n  }\r\n  else {\r\n    FUN_025c0240(param_1,param_2);\r\n    local_20 = FUN_0040f960(param_2,PTR_PTR_026cff70);\r\n    cVar1 = FUN_0119e680(local_20);\r\n    if (cVar1 != '\\0') {\r\n      FUN_0119e6a0(param_1,*(undefined8 *)(local_20 + 0xa8));\r\n    }\r\n    FUN_0119fc80(param_1,local_20,1);\r\n    FUN_0041ad80(&local_40,*(undefined8 *)(local_20 + 0x578),&DAT_026d52e8);\r\n    (**(code **)(*local_40 + 0x18))(local_40,&local_38);\r\n    FUN_0041ad30(param_1 + 0x578,local_38);\r\n    FUN_0041ad80(&local_50,*(undefined8 *)(local_20 + 0x1d0),&DAT_026d52e8);\r\n    (**(code **)(*local_50 + 0x18))(local_50,&local_48);\r\n    FUN_0041ad30(param_1 + 0x1d0,local_48);\r\n    *(undefined1 *)(param_1 + 0x5e6) = *(undefined1 *)(local_20 + 0x5e6);\r\n    FUN_0041ad30(param_1 + 0x568,*(undefined8 *)(local_20 + 0x568));\r\n    FUN_0041ad30(param_1 + 0x600,*(undefined8 *)(local_20 + 0x600));\r\n    uVar2 = FUN_0040f960(param_2,PTR_PTR_011849a0);\r\n    FUN_0119be30(param_1,uVar2);\r\n    FUN_00c1d660(param_1,3);\r\n  }\r\n  FUN_0119bfa0(param_1);\r\n  FUN_0041acf0(&local_50);\r\n  FUN_0041acf0(&local_48);\r\n  FUN_0041acf0(&local_40);\r\n  FUN_0041acf0(&local_38);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_026d5060(longlong param_1,undefined8 param_2);"
+  },
+  "summary": "Pseudo-C for FUN_026d5060 from the Deep engine (54 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x26d5060"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

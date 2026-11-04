@@ -1,0 +1,300 @@
+{
+  "id": "ev_73b4b7960a3395374a0799521a1c2aff18709c9adeb5b97d4314f1e803488e07",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_functions_decompile",
+  "params": {
+    "addresses": [
+      "0xc2b2a0",
+      "0xc2c7a0",
+      "0xc2b1e0",
+      "0xc2c800",
+      "0xc2ba10",
+      "0xc2c5e0",
+      "0xc2c690",
+      "0xc2c640",
+      "0xc2be30",
+      "0xc2bd60",
+      "0xc2be10",
+      "0xc2aa90",
+      "0xc2a6b0",
+      "0xc2a090"
+    ]
+  },
+  "result": {
+    "failed": 0,
+    "items": [
+      {
+        "entry": "0xc2b2a0",
+        "input": "0xc2b2a0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2b2a0(int64_t rcx, int64_t rdx)\n{\n    arg_20 = rcx;\n    arg_2f = dl;\n    arg_38 = 0;\n    sub_40feb0(arg_20, arg_2f);\n    rax = sub_41acf0(&arg_38);\n    rcx = arg_20;\n    rax = sub_4938f0(*(uint64_t*)(rcx + 0xb8), sub_c2b348, rax);\n    if (al != 0) {\n        rax = arg_38;\n        rbx = *(uint64_t*)(rax);\n        (**(uint64_t*)(rbx + 0x18))(arg_38);\n    }\n    rdx = arg_2f;\n    dl &= 0xfc;\n    sub_40f520(arg_20);\n    sub_41acf0(&arg_38);\n    rax = arg_2f;\n    if (al > 0) {\n        sub_40fe30(arg_20);\n    }\n    rsp = &arg_48;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2b2a0(int64_t rcx, int64_t rdx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2c7a0",
+        "input": "0xc2c7a0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2c7a0(int64_t rcx, int64_t rdx)\n{\n    rbx = rcx;\n    rsi = rdx;\n    rax = rbx + 0x18;\n    arg_28 = rax;\n    rax = arg_28;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rdi = *(uint64_t*)(rbx);\n        (**(uint64_t*)(rdi + 0x50))(rbx);\n    }\n    rax = rbx + 0x18;\n    arg_20 = rax;\n    rax = arg_20;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_20;\n    sub_412fd0(rsi, *(uint64_t*)(rax));\n    rax = rsi;\n    rsp = &arg_38;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2c7a0(int64_t rcx, int64_t rdx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2b1e0",
+        "input": "0xc2b1e0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2b1e0(int64_t rcx)\n{\n    arg_20 = rcx;\n    rdi = &arg_30;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rax = arg_20;\n    rax = rax + 0x28;\n    arg_48 = rax;\n    rax = arg_48;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rax = sub_c2a9a0(arg_20);\n        sub_61cd80(&arg_30, rax);\n        rax = arg_20;\n        sub_4168f0(rax + 0x28, &arg_30, *(uint64_t*)0x618800);\n    }\n    rax = arg_20;\n    rax = rax + 0x28;\n    arg_40 = rax;\n    rax = arg_40;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_40;\n    rax = *(uint64_t*)(rax);\n    arg_28 = rax;\n    sub_415dd0(&arg_30, *(uint64_t*)0x618800);\n    rax = arg_28;\n    rsp = &arg_58;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2b1e0(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2c800",
+        "input": "0xc2c800",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int32_t sub_c2c800(int64_t rcx)\n{\n    rbx = rcx;\n    rax = rbx + 0x38;\n    arg_28 = rax;\n    rax = arg_28;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rsi = *(uint64_t*)(rbx);\n        (**(uint64_t*)(rsi + 0x50))(rbx);\n    }\n    rax = rbx + 0x38;\n    arg_20 = rax;\n    rax = arg_20;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_20;\n    eax = *(uint32_t*)(rax);\n    rsp = &arg_30;\n    return eax;\n}\n",
+        "signature": "int32_t sub_c2c800(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2ba10",
+        "input": "0xc2ba10",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2ba10(int64_t rcx)\n{\n    rdi = &arg_38;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_48;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    arg_98 = 0;\n    arg_80 = 0;\n    arg_58 = rbp;\n    arg_c0 = rcx;\n    rax = sub_40f490(*(uint64_t*)0xc2b870, 1);\n    arg_88 = rax;\n    rcx = &arg_80;\n    if (arg_88 != 0) {\n        rax = arg_88;\n        rdx = rax + 16;\n    } else {\n        rdx = arg_88;\n    }\n    sub_41ad30();\n    rax = arg_c0;\n    rcx = arg_88;\n    *(uint64_t*)(rcx + 0x18) = rax;\n    rax = rax + 0x48;\n    arg_78 = rax;\n    rax = arg_78;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        arg_98 = 0;\n        rcx = *(uint64_t*)0xc2b518;\n        rdx = &arg_98;\n        if (arg_88 != 0) {\n            rax = arg_88;\n            r8 = rax + 0x20;\n        } else {\n            r8 = arg_88;\n        }\n        stack_20 = 0;\n        sub_c2ef70(rcx, rdx, r8, 0);\n        rax = arg_98;\n        rax = *(uint64_t*)(rax);\n        rax = (**(uint64_t*)(rax + 0x20))(arg_98, 0x7d0, &arg_96);\n        arg_95 = al;\n        if (arg_95 != 4) {\n            sub_c2c8f0(&arg_38, 0);\n            rax = arg_88;\n            rax = *(uint64_t*)(rax + 0x18);\n            sub_4168f0(rax + 0x48, &arg_38, *(uint64_t*)0xc255f8);\n        } else {\n            sub_c2c8f0(&arg_48, arg_96);\n            rax = arg_88;\n            rax = *(uint64_t*)(rax + 0x18);\n            sub_4168f0(rax + 0x48, &arg_48, *(uint64_t*)0xc255f8);\n        }\n        sub_41acf0(&arg_98);\n    }\n    rax = arg_88;\n    rax = *(uint64_t*)(rax + 0x18);\n    rax = rax + 0x48;\n    arg_70 = rax;\n    rax = arg_70;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_70;\n    rax = *(uint8_t*)(rax);\n    arg_6d = al;\n    rax = arg_6d;\n    arg_6e = al;\n    rax = arg_6e;\n    arg_6f = al;\n    rax = arg_6f;\n    arg_97 = al;\n    sub_4163d0(&arg_38, *(uint64_t*)0xc255f8, 2);\n    sub_41acf0(&arg_80);\n    rax = arg_97;\n    rsp = &arg_a8;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2ba10(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2c5e0",
+        "input": "0xc2c5e0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2c5e0(int64_t rcx, int64_t rdx)\n{\n    rbx = rcx;\n    rsi = rdx;\n    rax = rbx + 0x58;\n    arg_28 = rax;\n    rax = arg_28;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rdi = *(uint64_t*)(rbx);\n        (**(uint64_t*)(rdi + 0x50))(rbx);\n    }\n    rax = rbx + 0x58;\n    arg_20 = rax;\n    rax = arg_20;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_20;\n    sub_412fd0(rsi, *(uint64_t*)(rax));\n    rax = rsi;\n    rsp = &arg_38;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2c5e0(int64_t rcx, int64_t rdx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2c690",
+        "input": "0xc2c690",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2c690(int64_t rcx)\n{\n    rbx = rcx;\n    rax = rbx + 0x68;\n    arg_28 = rax;\n    rax = arg_28;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rsi = *(uint64_t*)(rbx);\n        (**(uint64_t*)(rsi + 0x50))(rbx);\n    }\n    rax = rbx + 0x68;\n    arg_20 = rax;\n    rax = arg_20;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_20;\n    rax = *(uint8_t*)(rax);\n    rsp = &arg_30;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2c690(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2c640",
+        "input": "0xc2c640",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int32_t sub_c2c640(int64_t rcx)\n{\n    rbx = rcx;\n    rax = rbx + 0x78;\n    arg_28 = rax;\n    rax = arg_28;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rsi = *(uint64_t*)(rbx);\n        (**(uint64_t*)(rsi + 0x50))(rbx);\n    }\n    rax = rbx + 0x78;\n    arg_20 = rax;\n    rax = arg_20;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_20;\n    eax = *(uint32_t*)(rax);\n    rsp = &arg_30;\n    return eax;\n}\n",
+        "signature": "int32_t sub_c2c640(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2be30",
+        "input": "0xc2be30",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2be30(int64_t rcx)\n{\n    arg_20 = rcx;\n    rdi = &arg_30;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_40;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rax = arg_20;\n    rax = rax + 0x88;\n    arg_58 = rax;\n    rax = arg_58;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        rax = arg_20;\n        sub_a64c50(*(uint64_t*)(rax + 0xb0), &arg_60, &arg_68);\n        sub_61cd80(&arg_40, arg_60);\n        rax = arg_20;\n        sub_4168f0(rax + 0x88, &arg_40, *(uint64_t*)0x618800);\n        sub_61cd80(&arg_30, arg_68);\n        rax = arg_20;\n        sub_4168f0(rax + 0x98, &arg_30, *(uint64_t*)0x618800);\n    }\n    rax = arg_20;\n    rax = rax + 0x88;\n    arg_50 = rax;\n    rax = arg_50;\n    if (*(uint64_t*)(rax + 8) == 0) {\n        sub_61b000();\n    }\n    rax = arg_50;\n    rax = *(uint64_t*)(rax);\n    arg_28 = rax;\n    sub_4163d0(&arg_30, *(uint64_t*)0x618800, 2);\n    rax = arg_28;\n    rsp = &arg_78;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2be30(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2bd60",
+        "input": "0xc2bd60",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "unstructured_flow"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2bd60(int64_t rcx)\n{\n    rbx = rcx;\n    rax = sub_428070();\n    rcx = *(uint64_t*)0x2f739f8;\n    if (eax == *(uint32_t*)(rcx)) {\n        if (*(uint64_t*)(rbx + 0xb8) != 0) {\n            rax = *(uint64_t*)(rbx + 0xb8);\n            rsi = *(uint64_t*)(rax);\n            (**(uint64_t*)(rsi + 0x18))(rax);\n        }\n        rax = rbx + 0x98;\n        arg_38 = rax;\n        rax = arg_38;\n        if (*(uint64_t*)(rax + 8) == 0) {\n            sub_492f40(0x32);\n        }\n        rax = rbx + 0x98;\n        arg_30 = rax;\n        rax = arg_30;\n        if (*(uint64_t*)(rax + 8) != 0) {\nlabel_c2bde3:\n            rax = rbx + 0x98;\n            arg_28 = rax;\n            rax = arg_28;\n            if (*(uint64_t*)(rax + 8) == 0) {\n                sub_61b000();\n            }\n            rax = arg_28;\n            rax = *(uint64_t*)(rax);\n        } else {\n            rax = -0x8000000000000000;\n        }\n    } else {\n        sub_c2bc80(rbx);\n        goto label_c2bde3;\n    }\n    rsp = &arg_40;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2bd60(int64_t rcx)",
+        "structured": false
+      },
+      {
+        "entry": "0xc2be10",
+        "input": "0xc2be10",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2be10(int64_t rcx)\n{\n    sub_a645e0(*(uint64_t*)(rcx + 0xb0), 1);\n    rsp = &arg_20;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2be10(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2aa90",
+        "input": "0xc2aa90",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "unstructured_flow",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2aa90(int64_t rcx)\n{\n    rdi = &arg_40;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_50;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_60;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_70;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_80;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_90;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    rdi = &arg_a8;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    arg_a0 = 0;\n    rdi = &arg_b8;\n    eax = 0;\n    __asm(\"stosq [rdi]\");\n    __asm(\"stosq [rdi]\");\n    arg_110 = 0;\n    arg_348 = 0;\n    arg_330 = 0;\n    arg_340 = 0;\n    arg_c8 = rbp;\n    arg_370 = rcx;\n    sub_c2bf50(arg_370);\n    rax = arg_370;\n    rax = rax + 0x48;\n    arg_100 = rax;\n    rax = arg_100;\n    if (*(uint64_t*)(rax + 8) != 0) {\n        sub_c2c8c0(&arg_b8, 0);\n        rax = arg_370;\n        sub_4168f0(rax + 0x48, &arg_b8, *(uint64_t*)0xc255f8);\n    }\n    rax = arg_370;\n    rax = *(uint64_t*)(rax + 0xb0);\n    arg_f8 = rax;\n    arg_f4 = 0;\n    rax = arg_f8;\n    if (rax != 0) {\n        eax = *(uint32_t*)(rax - 4);\n        arg_f4 = eax;\n    }\n    if (arg_f4 > 1) {\n        sub_414a00(&arg_110, 0x104);\n        rax = arg_370;\n        rax = sub_414780(*(uint64_t*)(rax + 0xb0));\n        rbx = rax;\n        sub_413340(&arg_110);\n        r10 = &arg_32c;\n        stack_20 = r10;\n        r10 = &arg_11c;\n        stack_28 = r10;\n        stack_30 = rax;\n        stack_38 = 0x104;\n        rax = sub_428590(rbx, &arg_122, 0x104, &arg_10c);\n        if (eax != 0) {\nlabel_c2ad24:\n            rax = sub_415000(sub_c2b18c, arg_110, 1);\n            edx = eax;\n            edx -= 1;\n            sub_414a00(&arg_110);\n            sub_414870(&arg_a0, &arg_122, 0x105);\n            sub_61ccf0(&arg_a8, arg_a0);\n            rax = arg_370;\n            sub_4168f0(rax + 0x18, &arg_a8, *(uint64_t*)0x617db8);\n            sub_c2c880(&arg_90, arg_10c);\n            rax = arg_370;\n            sub_4168f0(rax + 0x38, &arg_90, *(uint64_t*)0xc25108);\n            sub_61ccf0(&arg_80, arg_110);\n            rax = arg_370;\n            sub_4168f0(rax + 0x58, &arg_80, *(uint64_t*)0x617db8);\n            arg_330 = 0;\n            rax = arg_370;\n            rax = rax + 0x58;\n            arg_e8 = rax;\n            arg_338 = 0;\n            arg_340 = 0;\n            rax = arg_e8;\n            if (*(uint64_t*)(rax + 8) == 0) {\n                sub_61b000();\n            }\n            rax = arg_e8;\n            sub_413060(&arg_340, *(uint64_t*)(rax));\n            sub_413060(&arg_338, arg_340);\n            sub_413060(&arg_330, arg_338);\n            sub_412940(&arg_340);\n            sub_412940(&arg_338);\n            rax = sub_47ff00(arg_330, sub_c2b19c);\n            __asm(\"sete al\");\n            arg_df = al;\n            sub_412940(&arg_330);\n            if (arg_df != 0) {\n                rax = arg_370;\n                rax = *(uint64_t*)(rax + 0xb0);\n                arg_e0 = rax;\n                rax = sub_5fa4c0(arg_e0, sub_c2b1b0);\n                if (al != 0) {\n                    sub_61ccf0(&arg_70, 0);\n                    rax = arg_370;\n                    sub_4168f0(rax + 0x58, &arg_70, *(uint64_t*)0x617db8);\n                }\n            }\n            rax = sub_47ff00(arg_110, sub_c2b1c8);\n            if (eax != 0) {\n                rax = sub_5fa4c0(arg_110, sub_c2b19c);\n                sub_61cee0(&arg_50, eax);\n                rax = arg_370;\n                sub_4168f0(rax + 0x68, &arg_50, *(uint64_t*)0x618d50);\n            } else {\n                sub_61cee0(&arg_60, 1);\n                rax = arg_370;\n                sub_4168f0(rax + 0x68, &arg_60, *(uint64_t*)0x618d50);\n            }\n            sub_c2c880(&arg_40, arg_11c);\n            rax = arg_370;\n            sub_4168f0(rax + 0x78, &arg_40, *(uint64_t*)0xc25108);\n        } else {\n            arg_348 = 0;\n            rax = arg_370;\n            sub_116ec10(*(uint64_t*)0x1160e90, &arg_348, *(uint64_t*)(rax + 0xb0), 0);\n            rax = arg_370;\n            rax = sub_a64ad0(*(uint64_t*)(rax + 0xb0), arg_348);\n            if (al != 0) {\nlabel_c2ad11:\n                sub_c2b060(0, arg_c8);\n            } else {\n                rax = sub_414780(arg_348);\n                rbx = rax;\n                sub_413340(&arg_110);\n                r10 = &arg_32c;\n                stack_20 = r10;\n                r10 = &arg_11c;\n                stack_28 = r10;\n                stack_30 = rax;\n                stack_38 = 0x104;\n                rax = sub_428590(rbx, &arg_122, 0x104, &arg_10c);\n                if (eax == 0) {\n                    goto label_c2ad11;\n                } else {\n                    sub_412940(&arg_348);\n                    goto label_c2ad24;\n                }\n            }\n        }\n    }\n    sub_415dd0(&arg_40, *(uint64_t*)0xc25108);\n    sub_4163d0(&arg_50, *(uint64_t*)0x618d50, 2);\n    sub_4163d0(&arg_70, *(uint64_t*)0x617db8, 2);\n    sub_415dd0(&arg_90, *(uint64_t*)0xc25108);\n    sub_412940(&arg_a0);\n    sub_415dd0(&arg_a8, *(uint64_t*)0x617db8);\n    sub_415dd0(&arg_b8, *(uint64_t*)0xc255f8);\n    sub_412940(&arg_110);\n    rsp = &arg_350;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2aa90(int64_t rcx)",
+        "structured": false
+      },
+      {
+        "entry": "0xc2a6b0",
+        "input": "0xc2a6b0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2a6b0(int64_t rcx, int64_t rdx, int64_t r8)\n{\n    arg_40 = 0;\n    arg_50 = 0;\n    arg_48 = rbp;\n    arg_80 = rcx;\n    arg_88 = dl;\n    arg_90 = r8;\n    if (arg_88 != 0) {\n        rax = sub_40fe10(arg_80, arg_88);\n        arg_80 = rax;\n    }\n    rax = sub_40f490(*(uint64_t*)0xc2a518, 1);\n    arg_58 = rax;\n    rcx = &arg_50;\n    if (arg_58 != 0) {\n        rax = arg_58;\n        rdx = rax + 16;\n    } else {\n        rdx = arg_58;\n    }\n    sub_41ad30();\n    rax = arg_80;\n    rcx = arg_58;\n    *(uint64_t*)(rcx + 0x18) = rax;\n    stack_20 = 0;\n    stack_28 = 0;\n    stack_30 = 0x1000;\n    sub_c2c220(rax, 0, 0, 0);\n    rcx = *(uint64_t*)0x12f50a8;\n    dl = 1;\n    if (arg_58 != 0) {\n        rax = arg_58;\n        r8 = rax + 0x20;\n    } else {\n        r8 = arg_58;\n    }\n    stack_20 = 0x7d0;\n    stack_28 = 1;\n    rax = sub_12f5860(rcx, rdx, r8, 1);\n    rcx = arg_58;\n    rcx = *(uint64_t*)(rcx + 0x18);\n    rcx = rcx + 0xb8;\n    if (rax != 0) {\n        rdx = rax + 0x58;\n    } else {\n        rdx = rax;\n    }\n    sub_41ad30();\n    rax = sub_116b040(arg_90);\n    if (al == 0) {\n        sub_414ba0(&arg_40, sub_c2a8ec, arg_90);\n        rax = sub_12f9c70(*(uint64_t*)0x12f8048, 1, arg_40);\n        sub_411970(rax);\n    }\n    rax = arg_58;\n    rax = *(uint64_t*)(rax + 0x18);\n    sub_412fd0(rax + 0xb0, arg_90);\n    sub_412940(&arg_40);\n    sub_41acf0(&arg_50);\n    if (arg_88 != 0) {\n        rax = sub_40fe50(arg_80);\n        arg_80 = rax;\n    }\n    rax = arg_80;\n    rsp = &arg_68;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2a6b0(int64_t rcx, int64_t rdx, int64_t r8)",
+        "structured": true
+      },
+      {
+        "entry": "0xc2a090",
+        "input": "0xc2a090",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c2a090(int64_t rcx, int64_t rdx, int64_t r8)\n{\n    arg_30 = rcx;\n    arg_38 = rdx;\n    arg_40 = 0;\n    arg_48 = 0;\n    arg_50 = 0;\n    arg_58 = 0;\n    arg_68 = 0;\n    arg_60 = 0;\n    arg_78 = 0;\n    arg_b0 = r8;\n    if (arg_b0 == 0) {\n        sub_40f3c0(arg_30, &arg_60);\n        rax = sub_c2a34c;\n        stack_20 = rax;\n        sub_414cd0(&arg_68, 3, sub_c2a318, arg_60);\n        rax = arg_68;\n        stack_20 = rax;\n        rax = sub_12f9d10(*(uint64_t*)0x12f8048, 1, sub_c2a300, 0);\n        sub_411970(rax);\n    }\n    sub_c29f40(arg_30, &arg_58);\n    rax = sub_41acf0(arg_38);\n    rax = arg_58;\n    rax = *(uint64_t*)(rax);\n    rax = (**(uint64_t*)(rax + 0x20))(arg_58, arg_b0, rax);\n    if (al == 0) {\n        sub_4911b0(&arg_78, arg_b0);\n        if (arg_78 == 0) {\n            sub_414ba0(&arg_50, sub_c2a3ac, arg_b0);\n            rax = sub_12f9c70(*(uint64_t*)0x12f8048, 1, arg_50);\n            sub_411970(rax);\n        }\n        sub_c29f40(arg_30, &arg_48);\n        rax = sub_41acf0(arg_38);\n        rax = arg_48;\n        rax = *(uint64_t*)(rax);\n        rax = (**(uint64_t*)(rax + 0x20))(arg_48, arg_78, rax);\n        if (al == 0) {\n            rax = sub_c2a6b0(*(uint64_t*)0xc24bd0, 1, arg_78);\n            rcx = arg_38;\n            if (rax != 0) {\n                rdx = rax + 0xa8;\n            } else {\n                rdx = rax;\n            }\n            sub_41ad30();\n            sub_c29f40(arg_30, &arg_40);\n            rax = arg_38;\n            rax = arg_40;\n            rbx = *(uint64_t*)(rax);\n            (**(uint64_t*)(rbx + 0x18))(arg_40, arg_78, *(uint64_t*)(rax), 0);\n        }\n    }\n    sub_4163d0(&arg_40, *(uint64_t*)0xc25af0, 2);\n    sub_412940(&arg_50);\n    sub_41acf0(&arg_58);\n    sub_412a20(&arg_60, 2);\n    sub_412940(&arg_78);\n    rax = arg_38;\n    rsp = &arg_88;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c2a090(int64_t rcx, int64_t rdx, int64_t r8)",
+        "structured": true
+      }
+    ],
+    "succeeded": 14
+  },
+  "summary": "Decompiled 14 of 14 functions.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "pseudo_code_inferred",
+      "message": "pseudo-C from the clean-room lifter is register-level and approximate"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 14,
+    "total": 14
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0xc2b2a0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2c7a0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2b1e0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2c800"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2ba10"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2c5e0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2c690"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2c640"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2be30"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2bd60"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2be10"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2aa90"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2a6b0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc2a090"
+    }
+  ],
+  "links": []
+}

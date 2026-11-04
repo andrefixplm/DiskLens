@@ -1,0 +1,19 @@
+{
+  "id": "unk_7391507715781442",
+  "revision": 2,
+  "question": "What are the exact treemap layout constants (minimum 2D cell size, cell padding, border width, color palette) and tree row metrics?",
+  "severity": "medium",
+  "domain": "ui",
+  "status": "resolved",
+  "probes": [
+    "native_strings_find for TreeMap2DMinimumSize and LineHeight",
+    "GlobalOptions.xml and TMAINFORM DFM resource inspection"
+  ],
+  "evidence_for": [
+    "ev_edbb21f9519746a418d5e02e680c245e3a026dc1bfc0d447e3b845b3dc385e7d",
+    "ev_f156f4871712836c6f2b0f6c5961b4695ae0afd4adef91d909c7d64fa7d4062d",
+    "ev_3fe251d954ff3400ac301597026ea5d7964121a1d82370febdac32470afc4739"
+  ],
+  "evidence_against": [],
+  "resolution": "TBaseOptions.InitializeDefaults (0x25bca90) and TGlobalOptions.InitializeDefaults (0x26d55e0) set TreeMap2DMinimumSize=20 (0x14), TreeMapCellPadding=3, TreeMapBorderWidth=1, BoldFactor=15 (0xf), LineHeight=27 (0x1b via 0x25c1a00), IndicatorBarColor1=13432063 (0xccf4ff), IndicatorBarColor2=52479 (0xccff)."
+}

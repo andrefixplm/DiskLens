@@ -1,0 +1,224 @@
+{
+  "id": "ev_59823abcbb10023af5bb0f67f85ae29f9686fd927e34a6f2ecdb3f0265095e8d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 30,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "Allocated"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x380e025",
+        "references": [],
+        "section": ".rsrc",
+        "text": " Allocated: "
+      },
+      {
+        "address": "0x3811ea7",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated"
+      },
+      {
+        "address": "0x3813962",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated"
+      },
+      {
+        "address": "0x3813972",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated Space"
+      },
+      {
+        "address": "0x3817c17",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedAction.Caption"
+      },
+      {
+        "address": "0x3817c39",
+        "references": [],
+        "section": ".rsrc",
+        "text": "&Allocated Space"
+      },
+      {
+        "address": "0x3817c4a",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedAction.Category"
+      },
+      {
+        "address": "0x3817c72",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Caption"
+      },
+      {
+        "address": "0x3817caa",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Category"
+      },
+      {
+        "address": "0x3817ce0",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Hint"
+      },
+      {
+        "address": "0x381cc39",
+        "references": [],
+        "section": ".rsrc",
+        "text": "% of Parent (Allocated)"
+      },
+      {
+        "address": "0x3852861",
+        "references": [],
+        "section": ".rsrc",
+        "text": " Allocated: "
+      },
+      {
+        "address": "0x38566e3",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated"
+      },
+      {
+        "address": "0x385819e",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated"
+      },
+      {
+        "address": "0x38581ae",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated Space"
+      },
+      {
+        "address": "0x385c453",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedAction.Caption"
+      },
+      {
+        "address": "0x385c475",
+        "references": [],
+        "section": ".rsrc",
+        "text": "&Allocated Space"
+      },
+      {
+        "address": "0x385c486",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedAction.Category"
+      },
+      {
+        "address": "0x385c4ae",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Caption"
+      },
+      {
+        "address": "0x385c4e6",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Category"
+      },
+      {
+        "address": "0x385c51c",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Hint"
+      },
+      {
+        "address": "0x3861475",
+        "references": [],
+        "section": ".rsrc",
+        "text": "% of Parent (Allocated)"
+      },
+      {
+        "address": "0x3888e29",
+        "references": [],
+        "section": ".rsrc",
+        "text": " Allocated: "
+      },
+      {
+        "address": "0x388ccab",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated"
+      },
+      {
+        "address": "0x388e766",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated"
+      },
+      {
+        "address": "0x388e776",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Allocated Space"
+      },
+      {
+        "address": "0x3892a1b",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedAction.Caption"
+      },
+      {
+        "address": "0x3892a3d",
+        "references": [],
+        "section": ".rsrc",
+        "text": "&Allocated Space"
+      },
+      {
+        "address": "0x3892a4e",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedAction.Category"
+      },
+      {
+        "address": "0x3892a76",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.AllocatedSpaceColumnAction.Caption"
+      }
+    ],
+    "total": 258
+  },
+  "summary": "258 strings match \"Allocated\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 30,
+    "total": 258,
+    "next_offset": 30
+  },
+  "locations": [],
+  "links": []
+}

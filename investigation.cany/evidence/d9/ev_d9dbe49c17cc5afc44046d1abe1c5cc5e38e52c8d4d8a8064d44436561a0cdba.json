@@ -1,0 +1,133 @@
+{
+  "id": "ev_d9dbe49c17cc5afc44046d1abe1c5cc5e38e52c8d4d8a8064d44436561a0cdba",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_functions_decompile",
+  "params": {
+    "addresses": [
+      "0xc1d7b0",
+      "0xc1d9e0",
+      "0xc1dc80",
+      "0x5c8e60",
+      "0xa34ca0"
+    ]
+  },
+  "result": {
+    "failed": 0,
+    "items": [
+      {
+        "entry": "0xc1d7b0",
+        "input": "0xc1d7b0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_c1d7b0(int64_t rcx)\n{\n    arg_20 = rcx;\n    arg_48 = 0;\n    arg_40 = 0;\n    arg_38 = 0;\n    sub_119b3b0(arg_20);\n    sub_40a1f0(&arg_38, 0);\n    sub_482c50(&arg_40, arg_38);\n    sub_4911b0(&arg_48, arg_40);\n    rax = arg_20;\n    sub_412fd0(rax + 0x1f0, arg_48);\n    rax = arg_20;\n    *(uint32_t*)(rax + 0x1dc) = 8;\n    *(uint8_t*)(rax + 0x1b0) = 0;\n    *(uint8_t*)(rax + 0x1b1) = 1;\n    *(uint8_t*)(rax + 0x1e8) = 3;\n    sub_121e680(&arg_28);\n    rax = arg_20;\n    rdi = rax + 0x204;\n    rsi = &arg_28;\n    __asm(\"movsq [rdi], [rsi]\");\n    __asm(\"movsd [rdi], [rsi]\");\n    rax = arg_20;\n    *(uint32_t*)(rax + 0x208) = 1;\n    *(uint32_t*)(rax + 0x1b4) = 0;\n    rax = arg_20;\n    if (*(uint64_t*)(rax + 0x1d0) == 0) {\n        rax = sub_1170950(*(uint64_t*)0x1167458, 1, 10);\n        rcx = arg_20;\n        rcx = rcx + 0x1d0;\n        if (rax != 0) {\n            rdx = rax + 0x40;\n        } else {\n            rdx = rax;\n        }\n        sub_41ad30();\n    }\n    rax = arg_20;\n    *(uint8_t*)(rax + 0x1b8) = 1;\n    *(uint8_t*)(rax + 0x1c6) = 0;\n    *(uint8_t*)(rax + 0x1b2) = 1;\n    rax = *(uint16_t*)0xc1d93c;\n    rcx = arg_20;\n    *(uint16_t*)(rcx + 0x1d8) = ax;\n    *(uint8_t*)(rcx + 0x1c4) = 1;\n    *(uint8_t*)(rcx + 0x1c5) = 1;\n    *(uint32_t*)(rcx + 0x1bc) = 0;\n    *(uint32_t*)(rcx + 0x1c0) = 0;\n    *(uint64_t*)(rcx + 0x1c8) = 0;\n    sub_412a20(&arg_38, 3);\n    rsp = &arg_50;\n    return rax;\n}\n",
+        "signature": "int64_t sub_c1d7b0(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc1d9e0",
+        "input": "0xc1d9e0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "void sub_c1d9e0(int64_t rcx, int64_t rdx)\n{\n    *(uint32_t*)(rcx + 0x1dc) = edx;\n    return;\n}\n",
+        "signature": "void sub_c1d9e0(int64_t rcx, int64_t rdx)",
+        "structured": true
+      },
+      {
+        "entry": "0xc1dc80",
+        "input": "0xc1dc80",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int32_t sub_c1dc80(int64_t rcx)\n{\n    eax = *(uint32_t*)(rcx + 0x1dc);\n    return eax;\n}\n",
+        "signature": "int32_t sub_c1dc80(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0x5c8e60",
+        "input": "0x5c8e60",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_5c8e60(int64_t rcx, int64_t rdx)\n{\n    arg_28 = rbp;\n    arg_70 = rcx;\n    arg_78 = dl;\n    if (arg_78 != 0) {\n        rax = sub_40fe10(arg_70, arg_78);\n        arg_70 = rax;\n    }\n    sub_5c4d70(arg_70, 0);\n    rax = arg_70;\n    arg_48 = rax;\n    rax = arg_70;\n    rax = *(uint64_t*)(rax);\n    rax = *(uint64_t*)(rax + 0x70);\n    arg_40 = rax;\n    rax = &sub_5c8e10;\n    if (arg_40 != rax) {\n        rax = arg_70;\n        rax = rax + 0x71;\n        *(uint8_t*)(rax) |= 1;\n    }\n    rax = arg_70;\n    arg_38 = rax;\n    rax = arg_70;\n    rax = *(uint64_t*)(rax);\n    rax = *(uint64_t*)(rax + 0x30);\n    arg_30 = rax;\n    rax = &sub_5c82b0;\n    if (arg_30 != rax) {\n        rax = arg_70;\n        rax = rax + 0x71;\n        *(uint8_t*)(rax) |= 2;\n    }\n    if (arg_78 != 0) {\n        rax = sub_40fe50(arg_70);\n        arg_70 = rax;\n    }\n    rax = arg_70;\n    rsp = &arg_58;\n    return rax;\n}\n",
+        "signature": "int64_t sub_5c8e60(int64_t rcx, int64_t rdx)",
+        "structured": true
+      },
+      {
+        "entry": "0xa34ca0",
+        "input": "0xa34ca0",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_a34ca0(int64_t rcx, int64_t rdx)\n{\n    arg_28 = rbp;\n    arg_50 = rcx;\n    arg_58 = dl;\n    if (arg_58 != 0) {\n        rax = sub_40fe10(arg_50, arg_58);\n        arg_50 = rax;\n    }\n    sub_5c8e60(arg_50, 0);\n    sub_5c8cf0(arg_50, 1);\n    rax = arg_50;\n    *(uint8_t*)(rax + 0x49) = 0;\n    sub_5c8f60(arg_50, 0);\n    rax = arg_50;\n    *(uint16_t*)(rax + 0x2c) = 0x3b;\n    sub_5c5040(arg_50, 1);\n    rax = arg_50;\n    *(uint64_t*)(rax + 0x78) = 0;\n    rax = arg_50;\n    *(uint8_t*)(rax + 0x80) = 0;\n    rax = arg_50;\n    *(uint8_t*)(rax + 0x81) = 0;\n    if (arg_58 != 0) {\n        rax = sub_40fe50(arg_50);\n        arg_50 = rax;\n    }\n    rax = arg_50;\n    rsp = &arg_38;\n    return rax;\n}\n",
+        "signature": "int64_t sub_a34ca0(int64_t rcx, int64_t rdx)",
+        "structured": true
+      }
+    ],
+    "succeeded": 5
+  },
+  "summary": "Decompiled 5 of 5 functions.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "pseudo_code_inferred",
+      "message": "pseudo-C from the clean-room lifter is register-level and approximate"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 5,
+    "total": 5
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0xc1d7b0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc1d9e0"
+    },
+    {
+      "kind": "address",
+      "value": "0xc1dc80"
+    },
+    {
+      "kind": "address",
+      "value": "0x5c8e60"
+    },
+    {
+      "kind": "address",
+      "value": "0xa34ca0"
+    }
+  ],
+  "links": []
+}

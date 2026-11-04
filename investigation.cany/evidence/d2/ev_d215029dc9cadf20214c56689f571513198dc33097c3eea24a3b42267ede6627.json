@@ -1,0 +1,45 @@
+{
+  "id": "ev_d215029dc9cadf20214c56689f571513198dc33097c3eea24a3b42267ede6627",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x2b63b10"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x2b63b10",
+    "function": "FUN_02b63b10",
+    "pseudo_code": "\r\nvoid FUN_02b63b10(void)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  longlong lVar3;\r\n  longlong lVar4;\r\n  ulonglong uVar5;\r\n  undefined8 local_108;\r\n  undefined8 local_100;\r\n  undefined8 local_f8;\r\n  undefined8 uStack_f0;\r\n  undefined8 local_e8;\r\n  undefined8 local_e0;\r\n  longlong *local_d8;\r\n  undefined8 local_d0;\r\n  undefined8 local_c8;\r\n  longlong *local_c0;\r\n  undefined8 local_b8;\r\n  ulonglong local_b0;\r\n  undefined8 local_a8;\r\n  undefined8 local_a0;\r\n  undefined8 local_98;\r\n  longlong local_90;\r\n  undefined8 local_88;\r\n  undefined1 local_80 [24];\r\n  undefined1 local_68 [8];\r\n  undefined1 local_60;\r\n  undefined4 local_4c;\r\n  undefined8 local_40;\r\n  undefined8 uStack_38;\r\n  undefined8 local_30 [2];\r\n  \r\n  local_108 = 0;\r\n  local_100 = 0;\r\n  local_d8 = (longlong *)0x0;\r\n  local_e0 = 0;\r\n  local_e8 = 0;\r\n  local_c0 = (longlong *)0x0;\r\n  local_c8 = 0;\r\n  local_d0 = 0;\r\n  local_b8 = 0;\r\n  local_a0 = 0;\r\n  local_a8 = 0;\r\n  local_b0 = 0;\r\n  local_30[0] = 0;\r\n  local_88 = 0;\r\n  local_90 = 0;\r\n  local_98 = 0;\r\n  FUN_004157b0(local_80,PTR_DAT_012fe578);\r\n  lVar3 = FUN_0040f490(PTR_DAT_02b638d8,1);\r\n  if (lVar3 == 0) {\r\n    lVar4 = 0;\r\n  }\r\n  else {\r\n    lVar4 = lVar3 + 0x10;\r\n  }\r\n  FUN_0041ad30(&local_98,lVar4);\r\n  FUN_0041cdb0(&local_a0,&PTR_DAT_02b63720);\r\n  FUN_0041cdb0(&local_a8,&PTR_DAT_02b63730);\r\n  FUN_0041cdb0(&local_b0,&PTR_DAT_02b63740);\r\n  uVar5 = local_b0;\r\n  FUN_00a87360(&local_88,L\"{0}\\r\\n\\r\\n{1}\\r\\n\\r\\n{2}\",local_a0,local_a8,local_b0);\r\n  FUN_0041cdb0(&local_b8,&PTR_DAT_02b63710);\r\n  FUN_01308b90(local_80,local_b8,local_88);\r\n  FUN_0041cdb0(local_68,&PTR_DAT_02b63700);\r\n  local_60 = 2;\r\n  local_4c = 0x78;\r\n  FUN_01308ae0(local_80,&local_c0);\r\n  FUN_0041cdb0(&local_c8,&PTR_DAT_02b63750);\r\n  FUN_0041cdb0(&local_d0,&PTR_DAT_02b63760);\r\n  (**(code **)(*local_c0 + 0x30))(local_c0,local_c8,local_d0,0x78);\r\n  FUN_01308ae0(local_80,&local_d8);\r\n  FUN_0041cdb0(&local_e0,&PTR_DAT_02b63770);\r\n  FUN_0041cdb0(&local_e8,&PTR_DAT_02b63780);\r\n  (**(code **)(*local_d8 + 0x30))(local_d8,local_e0,local_e8,0x79);\r\n  if (lVar3 == 0) {\r\n    lVar3 = 0;\r\n  }\r\n  else {\r\n    lVar3 = lVar3 + 0x18;\r\n  }\r\n  FUN_02b65920(&local_f8,lVar3);\r\n  local_40 = local_f8;\r\n  uStack_38 = uStack_f0;\r\n  iVar2 = FUN_01307c10(PTR_LAB_012fe998,local_80);\r\n  if (iVar2 == 0x78) {\r\n    FUN_00413060(local_30,L\"/SILENT /SUPPRESSMSGBOXES\");\r\n    cVar1 = FUN_0188a200(0x65,0,0,0,uVar5 & 0xffffffffffffff00,0,local_30[0],1);\r\n    if (cVar1 != '\\0') {\r\n      FUN_00413060(&local_90,L\"C:\\\\Program Files\\\\JAM Software\\\\TreeSize\");\r\n      if (local_90 != 0) {\r\n        FUN_0116b020(&local_100,local_90,L\"TreeSize.exe\");\r\n        FUN_00c5dce0(PTR_DAT_00c5a4d8,local_100,0,0,0,0,0);\r\n      }\r\n    }\r\n  }\r\n  else if (iVar2 == 0x79) {\r\n    FUN_00cbe4e0(&local_108);\r\n    FUN_00414ae0(&local_108,\r\n                 L\"&formAddProduct=101&formAddProductCount=1&coupon_code=TS4WIN&convert_coupon=1\");\r\n    FUN_00c5dce0(PTR_DAT_00c5a4d8,local_108,0,0,0,0,0);\r\n  }\r\n  FUN_00412a20(&local_108,2);\r\n  FUN_00412a20(&local_e8,2);\r\n  FUN_0041acf0(&local_d8);\r\n  FUN_00412a20(&local_d0,2);\r\n  FUN_0041acf0(&local_c0);\r\n  FUN_00412a20(&local_b8,4);\r\n  FUN_0041acf0(&local_98);\r\n  FUN_00412a20(&local_90,2);\r\n  FUN_00415dd0(local_80,PTR_DAT_012fe578);\r\n  FUN_00412940(local_30);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_02b63b10(void);"
+  },
+  "summary": "Pseudo-C for FUN_02b63b10 from the Deep engine (117 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x2b63b10"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

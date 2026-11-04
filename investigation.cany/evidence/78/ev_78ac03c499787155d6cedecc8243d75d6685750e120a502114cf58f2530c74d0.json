@@ -1,0 +1,43 @@
+{
+  "id": "ev_78ac03c499787155d6cedecc8243d75d6685750e120a502114cf58f2530c74d0",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "core_feature_find",
+  "params": {
+    "case_sensitive": false,
+    "query": "TreeMap2DMinimumSize"
+  },
+  "result": {
+    "case_sensitive": false,
+    "function_names": [],
+    "functions": [],
+    "imports": [],
+    "query": "TreeMap2DMinimumSize",
+    "strings": []
+  },
+  "summary": "\"TreeMap2DMinimumSize\": 0 matching strings, 0 matching function names, 0 matching imports; 0 functions involved.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "no_match",
+      "message": "nothing matched; the text may be built at run time, encrypted, or come from a resource file (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

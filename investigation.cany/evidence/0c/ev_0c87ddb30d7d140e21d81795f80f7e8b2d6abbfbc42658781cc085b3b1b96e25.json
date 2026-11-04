@@ -1,0 +1,45 @@
+{
+  "id": "ev_0c87ddb30d7d140e21d81795f80f7e8b2d6abbfbc42658781cc085b3b1b96e25",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x119a7f0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x119a7f0",
+    "function": "FUN_0119a7f0",
+    "pseudo_code": "\r\nlonglong FUN_0119a7f0(longlong param_1,char param_2,undefined8 param_3,undefined8 *param_4)\r\n\r\n{\r\n  undefined1 *puVar1;\r\n  undefined8 uVar2;\r\n  longlong local_res8;\r\n  undefined1 auStack_48 [40];\r\n  undefined1 *local_20;\r\n  \r\n  local_20 = auStack_48;\r\n  local_res8 = param_1;\r\n  puVar1 = auStack_48;\r\n  if (param_2 != '\\0') {\r\n    local_res8 = FUN_0040fe10(param_1,param_2);\r\n    puVar1 = local_20;\r\n  }\r\n  local_20 = puVar1;\r\n  *(undefined1 *)(local_res8 + 0x84) = 0;\r\n  FUN_005e0610(local_res8,0,param_3);\r\n  *(undefined8 *)(local_res8 + 0x180) = param_3;\r\n  FUN_0119e6a0(local_res8,*param_4);\r\n  *(undefined1 *)(local_res8 + 0x158) = 1;\r\n  *(undefined4 *)(local_res8 + 0xb4) = *(undefined4 *)(param_4 + 1);\r\n  *(undefined1 *)(local_res8 + 0x81) = *(undefined1 *)((longlong)param_4 + 0xd);\r\n  *(undefined1 *)(local_res8 + 0x82) = *(undefined1 *)((longlong)param_4 + 0xc);\r\n  uVar2 = FUN_011a2c20(PTR_DAT_01183920,1);\r\n  *(undefined8 *)(local_res8 + 0xb8) = uVar2;\r\n  uVar2 = FUN_011a2f50(PTR_DAT_01184118,1);\r\n  *(undefined8 *)(local_res8 + 0xc0) = uVar2;\r\n  *(undefined1 *)(local_res8 + 0x83) = 0;\r\n  *(undefined4 *)(local_res8 + 0x88) = 0;\r\n  *(undefined8 *)(local_res8 + 0x118) = 0;\r\n  *(undefined1 *)(local_res8 + 0x8c) = 0;\r\n  *(undefined1 *)(local_res8 + 0x17b) = 1;\r\n  *(undefined1 *)(local_res8 + 200) = 0;\r\n  FUN_00412940(local_res8 + 0x160);\r\n  FUN_00412940(local_res8 + 0x168);\r\n  FUN_00412940(local_res8 + 0x170);\r\n  if (DAT_03154d98 == 0) {\r\n    FUN_00cd1370(L\"Creating TJamGlobalOptions, setting fInstance to self because it was not assigned before\"\r\n                 ,0,0);\r\n    DAT_03154d98 = local_res8;\r\n  }\r\n  if (param_2 != '\\0') {\r\n    local_res8 = FUN_0040fe50(local_res8);\r\n  }\r\n  return local_res8;\r\n}\r\n\r\n",
+    "signature": "longlong FUN_0119a7f0(longlong param_1,char param_2,undefined8 param_3,undefined8 *param_4);"
+  },
+  "summary": "Pseudo-C for FUN_0119a7f0 from the Deep engine (50 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x119a7f0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

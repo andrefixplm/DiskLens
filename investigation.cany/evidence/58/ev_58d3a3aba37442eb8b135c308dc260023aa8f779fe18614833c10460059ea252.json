@@ -1,0 +1,48 @@
+{
+  "id": "ev_58d3a3aba37442eb8b135c308dc260023aa8f779fe18614833c10460059ea252",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_xrefs_list",
+  "params": {
+    "address": "0x32020f0",
+    "limit": 200,
+    "offset": 0
+  },
+  "result": {
+    "address": "0x32020f0",
+    "name": "__imp_GetDiskFreeSpaceW",
+    "references_from": [],
+    "references_to": [],
+    "total_to": 0
+  },
+  "summary": "0x32020f0 is referenced from 0 places and refers to 0.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "static_references",
+      "message": "references made through computed pointers at run time are not seen"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x32020f0"
+    }
+  ],
+  "links": []
+}

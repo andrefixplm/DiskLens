@@ -1,0 +1,42 @@
+{
+  "id": "ev_3a948a80d054aa09e96ab7d549b4464ebd0d8c4ec01e3768578ce4c99557cac6",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_bytes_show",
+  "params": {
+    "address": "0x25d8580",
+    "length": 512
+  },
+  "result": {
+    "address": "0x25d8580",
+    "ascii": "Q......8....fBytesPerFileRecordSegment....Q......H....fBytesPerCluster....Q......X....fBytesPerSector.....a.....h....fLastMftRecordNumber.....a.....x....fLastMftRecordNumberInUse.....9..........fMftDataRuns........].....D.....].....M......TMftVolumeInformationF...]......Create..........(.....]........Self...8.@........pDrive....3...]......Destroy.......... .....]........Self.........].......TMftVolumeInformation..].....X7@........JAM.NTFS.FileSystem...........UH...-.J....=.J...H..]..........UH.. H.....J....",
+    "file_offset": 35486080,
+    "hex": "51c20000000000380000001a66427974657350657246696c655265636f72645365676d656e740200000851c200000000004800000010664279746573506572436c75737465720200000851c20000000000580000000f664279746573506572536563746f7202000000886100000000006800000014664c6173744d66745265636f72644e756d62657202000000886100000000007800000019664c6173744d66745265636f72644e756d626572496e557365020000d8b0390100000000880000000c664d66744461746152756e7302000000020084865d02000000004400f1ffca865d02000000004d00fcff000015544d6674566f6c756d65496e666f726d6174696f6e4600008c5d020000000006437265617465030000000000000000002800020800875d020000000000000453656c660200023813400000000000000006704472697665020002003300808d5d02000000000744657374726f79030000000000000000002000010800875d020000000000000453656c660200020000000008875d02000000000715544d6674566f6c756d65496e666f726d6174696f6e98845d020000000058374000000000000000134a414d2e4e5446532e46696c6553797374656d0000000002000000cccccc55488bec832dbd4ac20001833db64ac200ff488be55dc3cccccccccccccccccc554883ec20488bec8305994ac2000183",
+    "length": 512
+  },
+  "summary": "512 bytes at 0x25d8580.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 512,
+    "total": 512
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x25d8580"
+    }
+  ],
+  "links": []
+}

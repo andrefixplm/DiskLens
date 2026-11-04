@@ -1,0 +1,262 @@
+{
+  "id": "ev_11c392c066faa70b3902b833482d7dc9346c6ce83875beb7c7b50838094a75ec",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "core_overview_show",
+  "params": {},
+  "result": {
+    "architecture": "x86_64",
+    "bits": 64,
+    "counts": {
+      "basic_blocks": 228502,
+      "cross_references": 320317,
+      "exports": 6,
+      "functions": 50000,
+      "functions_with_generated_names": 49994,
+      "imports": 1152,
+      "instructions": 1616300,
+      "jump_tables": 67,
+      "strings": 200031,
+      "symbols": 0
+    },
+    "discovered_by": {
+      "entry_point": 1,
+      "export": 5,
+      "function_starts": 49994
+    },
+    "endianness": "little",
+    "entry_point": "0x2bc03d0",
+    "file": "TreeSizeFree.exe",
+    "format": "pe",
+    "image_base": "0x400000",
+    "info": {
+      "linker_version": "8.0",
+      "subsystem": "windows-gui",
+      "timestamp": "1770818387"
+    },
+    "kind": "executable",
+    "libraries": [
+      "IMAGEHLP.DLL",
+      "SHFolder.dll",
+      "URLMON.DLL",
+      "VirtDisk.dll",
+      "WTSAPI32.DLL",
+      "advapi32.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "bcrypt.dll",
+      "comctl32.dll",
+      "comdlg32.dll",
+      "crypt32.dll",
+      "gdi32.dll",
+      "kernel32.dll",
+      "mpr.dll",
+      "msvcrt.dll",
+      "netapi32.dll",
+      "ntdll.dll",
+      "ole32.dll",
+      "oleacc.dll",
+      "oleaut32.dll",
+      "shell32.dll",
+      "shlwapi.dll",
+      "user32.dll",
+      "usp10.dll",
+      "version.dll",
+      "winhttp.dll",
+      "wininet.dll",
+      "winmm.dll",
+      "winspool.drv",
+      "wintrust.dll",
+      "wsock32.dll",
+      "msimg32.dll",
+      "rpcrt4.dll",
+      "propsys.dll",
+      "windowscodecs.dll",
+      "uxtheme.dll",
+      "imm32.dll",
+      "DWMAPI.DLL",
+      "Shcore.dll",
+      "api-ms-win-core-winrt-l1-1-0.dll",
+      "api-ms-win-core-winrt-string-l1-1-0.dll",
+      "gdiplus.dll",
+      "Crypt32.dll",
+      "ActiveDS.dll",
+      "Wofutil.dll",
+      "OleAut32.dll",
+      "Propsys.dll",
+      "Ole32.dll"
+    ],
+    "mitigations": {
+      "canary": false,
+      "code_signature": null,
+      "control_flow_guard": false,
+      "encrypted": null,
+      "fortify": null,
+      "high_entropy_va": true,
+      "no_seh": false,
+      "nx": true,
+      "pie": true,
+      "relro": null,
+      "stripped": true
+    },
+    "section_count": 11,
+    "segments": [
+      {
+        "end": "0x2c1ba68",
+        "entropy": 5.8776068687438965,
+        "kind": "code",
+        "name": ".text",
+        "perms": "r-x",
+        "size": 42052200,
+        "start": "0x401000"
+      },
+      {
+        "end": "0x2f73ae8",
+        "entropy": 5.319179058074951,
+        "kind": "data",
+        "name": ".data",
+        "perms": "rw-",
+        "size": 3504872,
+        "start": "0x2c1c000"
+      },
+      {
+        "end": "0x31fe6b0",
+        "entropy": null,
+        "kind": "other",
+        "name": ".bss",
+        "perms": "rw-",
+        "size": 2664112,
+        "start": "0x2f74000"
+      },
+      {
+        "end": "0x32079c8",
+        "entropy": 4.60687780380249,
+        "kind": "data",
+        "name": ".idata",
+        "perms": "rw-",
+        "size": 35272,
+        "start": "0x31ff000"
+      },
+      {
+        "end": "0x320b2ac",
+        "entropy": 3.871899366378784,
+        "kind": "data",
+        "name": ".didata",
+        "perms": "rw-",
+        "size": 12972,
+        "start": "0x3208000"
+      },
+      {
+        "end": "0x320c0e5",
+        "entropy": 5.039777755737305,
+        "kind": "rodata",
+        "name": ".edata",
+        "perms": "r--",
+        "size": 229,
+        "start": "0x320c000"
+      },
+      {
+        "end": "0x320d84c",
+        "entropy": null,
+        "kind": "other",
+        "name": ".tls",
+        "perms": "rw-",
+        "size": 2124,
+        "start": "0x320d000"
+      },
+      {
+        "end": "0x320e06d",
+        "entropy": 4.239393711090088,
+        "kind": "rodata",
+        "name": ".rdata",
+        "perms": "r--",
+        "size": 109,
+        "start": "0x320e000"
+      },
+      {
+        "end": "0x3423cc8",
+        "entropy": 6.4320478439331055,
+        "kind": "other",
+        "name": ".reloc",
+        "perms": "r--",
+        "size": 2182344,
+        "start": "0x320f000"
+      },
+      {
+        "end": "0x35d9f1c",
+        "entropy": 6.97020149230957,
+        "kind": "rodata",
+        "name": ".pdata",
+        "perms": "r--",
+        "size": 1793820,
+        "start": "0x3424000"
+      },
+      {
+        "end": "0x40ac57d",
+        "entropy": 6.890056610107422,
+        "kind": "rodata",
+        "name": ".rsrc",
+        "perms": "r--",
+        "size": 11347325,
+        "start": "0x35da000"
+      }
+    ],
+    "toolchain_hints": [
+      {
+        "category": "language",
+        "evidence": "Borland/Embarcadero markers",
+        "id": "delphi",
+        "label": "Delphi or C++Builder",
+        "strength": "weak"
+      }
+    ],
+    "warnings": []
+  },
+  "summary": "PE (Windows) executable for x86_64 with 50000 functions, 200031 strings, 1152 imports from 49 libraries. Function discovery stopped at an analysis limit, so the function list is incomplete.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "strings_capped",
+      "message": "kept the first 200000 strings"
+    },
+    {
+      "code": "function_limit",
+      "message": "function discovery stopped after 50000 functions; the function list is incomplete and some code is not analysed"
+    },
+    {
+      "code": "indirect_jumps_unresolved",
+      "message": "54 indirect jumps could not be resolved; code they reach may be missing"
+    },
+    {
+      "code": "stripped_binary",
+      "message": "no local symbols: most function names are generated (sub_…)"
+    },
+    {
+      "code": "static_analysis_only",
+      "message": "functions reached only through computed pointers or at run time may be missing; absence is not proof"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x2bc03d0",
+      "label": "entry point"
+    }
+  ],
+  "links": []
+}

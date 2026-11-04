@@ -1,0 +1,45 @@
+{
+  "id": "ev_dffec589da7e339ee90a66dd4cc0e489b1ff1e13718ec4e180875719ef84c364",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x25c0700"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x25c0700",
+    "function": "FUN_025c0700",
+    "pseudo_code": "\r\nchar FUN_025c0700(longlong *param_1)\r\n\r\n{\r\n  char cVar1;\r\n  BOOL BVar2;\r\n  int iVar3;\r\n  undefined8 uVar4;\r\n  char local_e9;\r\n  undefined8 local_e8;\r\n  undefined8 local_e0;\r\n  longlong *local_d8;\r\n  undefined8 local_d0;\r\n  undefined8 local_c8;\r\n  longlong *local_c0;\r\n  undefined8 local_b8;\r\n  undefined8 local_b0;\r\n  longlong *local_a8;\r\n  undefined8 local_a0;\r\n  undefined8 local_98;\r\n  undefined8 local_90;\r\n  undefined1 local_88;\r\n  undefined8 local_80;\r\n  undefined8 local_78;\r\n  undefined8 local_70;\r\n  undefined1 local_68 [32];\r\n  undefined1 local_48;\r\n  undefined4 local_34;\r\n  \r\n  local_d8 = (longlong *)0x0;\r\n  local_e0 = 0;\r\n  local_e8 = 0;\r\n  local_c0 = (longlong *)0x0;\r\n  local_c8 = 0;\r\n  local_d0 = 0;\r\n  local_a8 = (longlong *)0x0;\r\n  local_b0 = 0;\r\n  local_b8 = 0;\r\n  local_78 = 0;\r\n  local_a0 = 0;\r\n  local_80 = 0;\r\n  local_98 = 0;\r\n  local_70 = 0;\r\n  FUN_004157b0(local_68,PTR_DAT_012fe578);\r\n  cVar1 = (**(code **)(*param_1 + 0x128))(param_1);\r\n  if (cVar1 != '\\0') {\r\n    BVar2 = IsUserAnAdmin();\r\n    if (BVar2 == 0) {\r\n      uVar4 = FUN_00cbfaf0();\r\n      FUN_00cbf1c0(uVar4,&local_70);\r\n      local_e9 = FUN_00c5f9b0(0,local_70,1,0);\r\n      if (local_e9 == '\\0') {\r\n        FUN_0041cdb0(&local_80,&PTR_DAT_025c0688);\r\n        uVar4 = FUN_00cbfaf0();\r\n        FUN_008a98f0(uVar4,&local_98);\r\n        local_90 = local_98;\r\n        local_88 = 0x11;\r\n        FUN_00483a30(&local_78,local_80,&local_90,0);\r\n        FUN_0041cdb0(&local_a0,&PTR_DAT_025c0698);\r\n        FUN_01308b90(local_68,local_78,local_a0);\r\n        local_48 = 2;\r\n        FUN_01308ae0(local_68,&local_a8);\r\n        FUN_0041cdb0(&local_b0,&PTR_DAT_025c06a8);\r\n        FUN_0041cdb0(&local_b8,&PTR_DAT_025c06c8);\r\n        (**(code **)(*local_a8 + 0x30))(local_a8,local_b0,local_b8,100);\r\n        FUN_01308ae0(local_68,&local_c0);\r\n        FUN_0041cdb0(&local_c8,&PTR_DAT_025c06b8);\r\n        FUN_0041cdb0(&local_d0,&PTR_DAT_025c06d8);\r\n        (**(code **)(*local_c0 + 0x30))(local_c0,local_c8,local_d0,0x65);\r\n        FUN_01308ae0(local_68,&local_d8);\r\n        FUN_0041cdb0(&local_e0,PTR_PTR_02f70830);\r\n        FUN_0041cdb0(&local_e8,&LAB_025c06e8);\r\n        (**(code **)(*local_d8 + 0x30))(local_d8,local_e0,local_e8,0x66);\r\n        local_34 = 0x66;\r\n        iVar3 = FUN_01307c10(PTR_LAB_012fe998,local_68);\r\n        if (iVar3 == 0x65) {\r\n          (**(code **)(*param_1 + 0x120))(param_1,0);\r\n        }\r\n        else if (iVar3 == 0x66) {\r\n          local_e9 = '\\x01';\r\n        }\r\n      }\r\n      goto LAB_025c09b2;\r\n    }\r\n  }\r\n  local_e9 = '\\0';\r\nLAB_025c09b2:\r\n  FUN_00412a20(&local_e8,2);\r\n  FUN_0041acf0(&local_d8);\r\n  FUN_00412a20(&local_d0,2);\r\n  FUN_0041acf0(&local_c0);\r\n  FUN_00412a20(&local_b8,2);\r\n  FUN_0041acf0(&local_a8);\r\n  FUN_00412a20(&local_a0,2);\r\n  FUN_00412a20(&local_80,3);\r\n  FUN_00415dd0(local_68,PTR_DAT_012fe578);\r\n  return local_e9;\r\n}\r\n\r\n",
+    "signature": "char FUN_025c0700(longlong *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_025c0700 from the Deep engine (99 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x25c0700"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

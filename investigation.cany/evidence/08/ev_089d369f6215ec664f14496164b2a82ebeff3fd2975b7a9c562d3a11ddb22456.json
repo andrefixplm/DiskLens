@@ -1,0 +1,45 @@
+{
+  "id": "ev_089d369f6215ec664f14496164b2a82ebeff3fd2975b7a9c562d3a11ddb22456",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x119bf50"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x119bf50",
+    "function": "FUN_0119bf50",
+    "pseudo_code": "\r\nvoid FUN_0119bf50(longlong param_1)\r\n\r\n{\r\n  LOCK();\r\n  *(int *)(param_1 + 0x88) = *(int *)(param_1 + 0x88) + 1;\r\n  UNLOCK();\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_0119bf50(longlong param_1);"
+  },
+  "summary": "Pseudo-C for FUN_0119bf50 from the Deep engine (10 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x119bf50"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

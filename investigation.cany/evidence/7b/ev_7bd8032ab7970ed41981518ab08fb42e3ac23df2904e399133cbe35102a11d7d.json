@@ -1,0 +1,45 @@
+{
+  "id": "ev_7bd8032ab7970ed41981518ab08fb42e3ac23df2904e399133cbe35102a11d7d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0xc2b1e0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0xc2b1e0",
+    "function": "FUN_00c2b1e0",
+    "pseudo_code": "\r\nundefined8 FUN_00c2b1e0(longlong param_1)\r\n\r\n{\r\n  undefined8 uVar1;\r\n  undefined8 local_38;\r\n  undefined8 uStack_30;\r\n  undefined8 *local_28;\r\n  longlong local_20;\r\n  \r\n  local_38 = 0;\r\n  uStack_30 = 0;\r\n  local_20 = param_1 + 0x28;\r\n  if (*(longlong *)(param_1 + 0x30) == 0) {\r\n    uVar1 = FUN_00c2a9a0(param_1);\r\n    FUN_0061cd80(&local_38,uVar1);\r\n    FUN_004168f0(param_1 + 0x28,&local_38,PTR_DAT_00618800);\r\n  }\r\n  local_28 = (undefined8 *)(param_1 + 0x28);\r\n  if (*(longlong *)(param_1 + 0x30) == 0) {\r\n    FUN_0061b000();\r\n  }\r\n  uVar1 = *local_28;\r\n  FUN_00415dd0(&local_38,PTR_DAT_00618800);\r\n  return uVar1;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_00c2b1e0(longlong param_1);"
+  },
+  "summary": "Pseudo-C for FUN_00c2b1e0 from the Deep engine (27 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0xc2b1e0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

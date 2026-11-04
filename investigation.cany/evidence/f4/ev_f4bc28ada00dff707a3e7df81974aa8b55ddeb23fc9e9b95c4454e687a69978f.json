@@ -1,0 +1,464 @@
+{
+  "id": "ev_f4bc28ada00dff707a3e7df81974aa8b55ddeb23fc9e9b95c4454e687a69978f",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_library_calls_list",
+  "params": {
+    "contains": "DiskFreeSpace",
+    "kind": null,
+    "limit": 200,
+    "offset": 0,
+    "path": "C:\\PORTABLES\\TreeSizeFreePortable\\App\\TreeSizeFree\\TreeSizeFree.exe"
+  },
+  "result": {
+    "bound_modules": [],
+    "format": "pe",
+    "imports": [
+      {
+        "hint": 0,
+        "kind": "normal",
+        "library": "kernel32.dll",
+        "name": "GetDiskFreeSpaceA",
+        "slot": "0x3201f68"
+      },
+      {
+        "hint": 0,
+        "kind": "normal",
+        "library": "kernel32.dll",
+        "name": "GetDiskFreeSpaceW",
+        "slot": "0x32020f0"
+      }
+    ],
+    "libraries": [
+      {
+        "by_ordinal_only": 0,
+        "imports": 2,
+        "kinds": [
+          "delay"
+        ],
+        "name": "ActiveDS.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 11,
+        "kinds": [
+          "delay"
+        ],
+        "name": "Crypt32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 6,
+        "kinds": [
+          "delay"
+        ],
+        "name": "DWMAPI.DLL"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "normal"
+        ],
+        "name": "IMAGEHLP.DLL"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "delay"
+        ],
+        "name": "Ole32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 2,
+        "kinds": [
+          "delay"
+        ],
+        "name": "OleAut32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 8,
+        "kinds": [
+          "delay"
+        ],
+        "name": "Propsys.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "normal"
+        ],
+        "name": "SHFolder.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "delay"
+        ],
+        "name": "Shcore.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "normal"
+        ],
+        "name": "URLMON.DLL"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "normal"
+        ],
+        "name": "VirtDisk.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 2,
+        "kinds": [
+          "normal"
+        ],
+        "name": "WTSAPI32.DLL"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "delay"
+        ],
+        "name": "Wofutil.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 62,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "advapi32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 4,
+        "kinds": [
+          "delay"
+        ],
+        "name": "api-ms-win-core-winrt-l1-1-0.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "delay"
+        ],
+        "name": "api-ms-win-core-winrt-string-l1-1-0.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "normal"
+        ],
+        "name": "api-ms-win-crt-stdio-l1-1-0.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 13,
+        "kinds": [
+          "normal"
+        ],
+        "name": "api-ms-win-crt-string-l1-1-0.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 11,
+        "kinds": [
+          "normal"
+        ],
+        "name": "bcrypt.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 33,
+        "kinds": [
+          "normal"
+        ],
+        "name": "comctl32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 6,
+        "kinds": [
+          "normal"
+        ],
+        "name": "comdlg32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 10,
+        "kinds": [
+          "normal"
+        ],
+        "name": "crypt32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 152,
+        "kinds": [
+          "normal"
+        ],
+        "name": "gdi32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 47,
+        "kinds": [
+          "delay"
+        ],
+        "name": "gdiplus.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 7,
+        "kinds": [
+          "delay"
+        ],
+        "name": "imm32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 259,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "kernel32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 8,
+        "kinds": [
+          "normal"
+        ],
+        "name": "mpr.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "delay"
+        ],
+        "name": "msimg32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "normal"
+        ],
+        "name": "msvcrt.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 8,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "netapi32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 4,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "ntdll.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 36,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "ole32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 3,
+        "kinds": [
+          "normal"
+        ],
+        "name": "oleacc.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 27,
+        "kinds": [
+          "normal"
+        ],
+        "name": "oleaut32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 8,
+        "kinds": [
+          "delay"
+        ],
+        "name": "propsys.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "delay"
+        ],
+        "name": "rpcrt4.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 45,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "shell32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 12,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "shlwapi.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 263,
+        "kinds": [
+          "delay",
+          "normal"
+        ],
+        "name": "user32.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 5,
+        "kinds": [
+          "normal"
+        ],
+        "name": "usp10.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 11,
+        "kinds": [
+          "delay"
+        ],
+        "name": "uxtheme.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 6,
+        "kinds": [
+          "normal"
+        ],
+        "name": "version.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "delay"
+        ],
+        "name": "windowscodecs.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 19,
+        "kinds": [
+          "normal"
+        ],
+        "name": "winhttp.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 12,
+        "kinds": [
+          "normal"
+        ],
+        "name": "wininet.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 2,
+        "kinds": [
+          "normal"
+        ],
+        "name": "winmm.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 5,
+        "kinds": [
+          "normal"
+        ],
+        "name": "winspool.drv"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 1,
+        "kinds": [
+          "normal"
+        ],
+        "name": "wintrust.dll"
+      },
+      {
+        "by_ordinal_only": 0,
+        "imports": 17,
+        "kinds": [
+          "normal"
+        ],
+        "name": "wsock32.dll"
+      }
+    ],
+    "matching": 2,
+    "path": "C:\\PORTABLES\\TreeSizeFreePortable\\App\\TreeSizeFree\\TreeSizeFree.exe",
+    "total": 1152
+  },
+  "summary": "1152 imported function(s) from 49 libraries, 172 of them delay-loaded.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 2,
+    "total": 2
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "C:\\PORTABLES\\TreeSizeFreePortable\\App\\TreeSizeFree\\TreeSizeFree.exe"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

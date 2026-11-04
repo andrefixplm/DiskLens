@@ -1,0 +1,42 @@
+{
+  "id": "ev_c9b92945f4051e8cd493e18057a361e2108e5aaa95f27d2b8f7bd4daf537d587",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_bytes_show",
+  "params": {
+    "address": "0xc249b0",
+    "length": 512
+  },
+  "result": {
+    "address": "0xc249b0",
+    "ascii": ".}a..........fVolumeName.....a.....(....fClusterSize....Q......8....fVolumeSerialNumber....U......H....fDriveType....}a.....X....fFileSystem...P.a.....h....fFoldersOccupySpace....Q......x....fFlags.....a..........fTotalSize.....a..........fFreeSpace.......J......D......TVolumeInformationBase.. ........Create..........H....K.........Self...X.@........pTotalSize...X.@........pFreeSpace...8.@........pFileSystem...8.@........pVolumeName...X.@........pClusterSize...........K........TVolumeInformationBase.H......",
+    "file_offset": 8535472,
+    "hex": "b87d610000000000180000000b66566f6c756d654e616d650200010088610000000000280000000c66436c757374657253697a650200010851c20000000000380000001366566f6c756d6553657269616c4e756d626572020001f855c20000000000480000000a66447269766554797065020001b87d610000000000580000000b6646696c6553797374656d020001508d610000000000680000001366466f6c646572734f636375707953706163650200010851c20000000000780000000666466c6167730200010088610000000000880000000a66546f74616c53697a650200010088610000000000980000000a66467265655370616365020000000100d44ac200000000004400f1ff0b001654566f6c756d65496e666f726d6174696f6e42617365ae0020c2c20000000000064372656174650300000000000000000048000608884bc2000000000000000453656c66020002581140000000000000000a70546f74616c53697a65020002581140000000000000000a70467265655370616365020002381340000000000000000b7046696c6553797374656d020002381340000000000000000b70566f6c756d654e616d65020002581140000000000000000c70436c757374657253697a6502000200000000000000904bc20000000000071654566f6c756d65496e666f726d6174696f6e42617365b048c20000000000",
+    "length": 512
+  },
+  "summary": "512 bytes at 0xc249b0.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 512,
+    "total": 512
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0xc249b0"
+    }
+  ],
+  "links": []
+}

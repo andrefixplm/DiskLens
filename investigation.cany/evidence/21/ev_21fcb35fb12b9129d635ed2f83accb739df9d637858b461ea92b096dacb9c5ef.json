@@ -1,0 +1,344 @@
+{
+  "id": "ev_21fcb35fb12b9129d635ed2f83accb739df9d637858b461ea92b096dacb9c5ef",
+  "subject": {
+    "kind": "pe",
+    "sha256": "d72bfe9b69b656df864a9c7ca14abc8be38d4b273e5a09e5bc042eee587ecf31",
+    "name": "TreeSizeFree.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 50,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "TreeMap"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x380c281",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Modify the detail level of the treemap chart"
+      },
+      {
+        "address": "0x3810e7e",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap Chart"
+      },
+      {
+        "address": "0x38185c1",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.ClassicUIToggleTreemapAction.Caption"
+      },
+      {
+        "address": "0x3818604",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.ClassicUIToggleTreemapAction.Category"
+      },
+      {
+        "address": "0x3818634",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x3818a33",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.ConTabGroupTreemapTitleAction.Caption"
+      },
+      {
+        "address": "0x3818a63",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap Chart"
+      },
+      {
+        "address": "0x3818a71",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.ConTabGroupTreemapTitleAction.Category"
+      },
+      {
+        "address": "0x381b1cb",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.GrpTreemapAppearanceTitleAction.Caption"
+      },
+      {
+        "address": "0x381b208",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.GrpTreemapAppearanceTitleAction.Category"
+      },
+      {
+        "address": "0x381b24b",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.GrpTreemapOptionsTitleAction.Caption"
+      },
+      {
+        "address": "0x381b282",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.GrpTreemapOptionsTitleAction.Category"
+      },
+      {
+        "address": "0x381b2c2",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.GrpTreemapPositionTitleAction.Caption"
+      },
+      {
+        "address": "0x381b2fb",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.GrpTreemapPositionTitleAction.Category"
+      },
+      {
+        "address": "0x381dbb2",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381eb9a",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreeMapShellMenuDummy.Caption"
+      },
+      {
+        "address": "0x381ebf9",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapEnableDragDropAction.Caption"
+      },
+      {
+        "address": "0x381ec45",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapEnableDragDropAction.Category"
+      },
+      {
+        "address": "0x381ec74",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381ec82",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapEnableDragDropAction.Hint"
+      },
+      {
+        "address": "0x381ecad",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Activate this option to allow Drag&Drop operations (move, copy) with the treemap chart."
+      },
+      {
+        "address": "0x381ed05",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapLevelOfDetailRibbonPopupAction.Caption"
+      },
+      {
+        "address": "0x381ed4e",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapLevelOfDetailRibbonPopupAction.Category"
+      },
+      {
+        "address": "0x381ed87",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381ed95",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapLevelOfDetailRibbonPopupAction.Hint"
+      },
+      {
+        "address": "0x381edca",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Modify the detail level of the treemap chart in 2D mode."
+      },
+      {
+        "address": "0x381ee03",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapPositionBottomAction.Caption"
+      },
+      {
+        "address": "0x381ee40",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapPositionBottomAction.Category"
+      },
+      {
+        "address": "0x381ee6f",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381ee7d",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapPositionBottomAction.Hint"
+      },
+      {
+        "address": "0x381eea8",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Show the treemap chart at the bottom, below the directory tree."
+      },
+      {
+        "address": "0x381eee8",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapPositionRightAction.Caption"
+      },
+      {
+        "address": "0x381ef28",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapPositionRightAction.Category"
+      },
+      {
+        "address": "0x381ef56",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381ef64",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapPositionRightAction.Hint"
+      },
+      {
+        "address": "0x381ef8e",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Show the treemap chart on the right side of the directory tree."
+      },
+      {
+        "address": "0x381efce",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapRestoreSettingsAction.Caption"
+      },
+      {
+        "address": "0x381f017",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapRestoreSettingsAction.Category"
+      },
+      {
+        "address": "0x381f047",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381f055",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapRestoreSettingsAction.Hint"
+      },
+      {
+        "address": "0x381f081",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Restore the default settings for the Treemap."
+      },
+      {
+        "address": "0x381f0af",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShow3D.Caption"
+      },
+      {
+        "address": "0x381f0e1",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShow3D.Category"
+      },
+      {
+        "address": "0x381f102",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381f110",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShow3D.Hint"
+      },
+      {
+        "address": "0x381f145",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShowEmptySpaceAction.Caption"
+      },
+      {
+        "address": "0x381f18c",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShowEmptySpaceAction.Category"
+      },
+      {
+        "address": "0x381f1bb",
+        "references": [],
+        "section": ".rsrc",
+        "text": "Treemap chart"
+      },
+      {
+        "address": "0x381f1c9",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShowEmptySpaceAction.Hint"
+      },
+      {
+        "address": "0x381f285",
+        "references": [],
+        "section": ".rsrc",
+        "text": "TMainForm.TreemapShowLabels.Caption"
+      }
+    ],
+    "total": 1426
+  },
+  "summary": "1426 strings match \"TreeMap\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 50,
+    "total": 1426,
+    "next_offset": 50
+  },
+  "locations": [],
+  "links": []
+}

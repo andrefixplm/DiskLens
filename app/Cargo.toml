@@ -1,0 +1,18 @@
+[package]
+name = "treesize-light"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.32.3"
+egui = "0.32.3"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+walkdir = "2.5.0"
+chrono = "0.4"
+sysinfo = "0.33.1"
+rfd = "0.15"
+
+[profile.dev]
+opt-level = 2 # ponytail: scan em debug é lento demais
