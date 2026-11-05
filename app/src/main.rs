@@ -1945,7 +1945,7 @@ impl DiskAnalyzerApp {
 
                 let avail = ui.available_size();
                 let canvas_size = Vec2::new(avail.x.max(100.0), (avail.y - 4.0).max(120.0));
-                let (rect, response) = ui.allocate_exact_size(canvas_size, Sense::hover());
+                let (rect, response) = ui.allocate_exact_size(canvas_size, Sense::click());
 
                 ui.painter()
                     .rect_filled(rect, CornerRadius::same(4), Color32::WHITE);
@@ -2009,7 +2009,11 @@ impl DiskAnalyzerApp {
                 }
 
                 if let Some(hc) = hovered_cell {
+                    if response.double_clicked() {
+                        open_in_explorer(&hc.path);
+                    }
                     response.on_hover_ui_at_pointer(|ui| {
+                        ui.label("Duplo clique: abrir no Explorer");
                         ui.label(RichText::new(&hc.name).strong());
                         ui.label(format!(
                             "Alocado: {} ({:.1}%)",
@@ -2308,7 +2312,7 @@ impl DiskAnalyzerApp {
             .id_salt("largest_files_scroll")
             .show(ui, |ui| {
                 for (idx, f) in self.report.top_files.iter().enumerate() {
-                    ui.horizontal(|ui| {
+                    let row = ui.horizontal(|ui| {
                         ui.add_sized(
                             [32.0, 18.0],
                             egui::Label::new(
@@ -2347,9 +2351,34 @@ impl DiskAnalyzerApp {
                                 .color(Color32::from_rgb(100, 116, 139)),
                         );
                     });
+                    let resp = ui
+                        .interact(row.response.rect, ui.id().with(("top_file", idx)), Sense::click())
+                        .on_hover_text("Duplo clique: mostrar arquivo no Explorer");
+                    if resp.double_clicked() {
+                        select_in_explorer(&f.path);
+                    }
+                    resp.context_menu(|ui| {
+                        if ui.button("Mostrar no Explorer").clicked() {
+                            select_in_explorer(&f.path);
+                            ui.close();
+                        }
+                    });
                 }
             });
     }
+}
+
+fn select_in_explorer(path: &str) {
+    use std::os::windows::process::CommandExt;
+    // ponytail: raw_arg evita o quoting do std, que o explorer não entende em "/select,".
+    let _ = std::process::Command::new("explorer.exe")
+        .raw_arg(format!("/select,\"{}\"", path))
+        .spawn();
+}
+
+fn open_in_explorer(path: &str) {
+    // ponytail: explorer.exe é Windows-only (o app já é); retorna exit 1 mesmo com sucesso, ignorado.
+    let _ = std::process::Command::new("explorer.exe").arg(path).spawn();
 }
 
 fn render_tree_node_row(
@@ -2532,12 +2561,22 @@ fn render_tree_node_row(
             col_x += col_w;
         }
 
-        if row_resp.clicked() {
+        if row_resp.double_clicked() {
+            open_in_explorer(&node.path);
+        } else if row_resp.clicked() {
             if has_children {
                 node.expanded = !node.expanded;
             }
             *clicked_select = Some(node.path.clone());
         }
+        row_resp
+            .on_hover_text("Duplo clique: abrir no Explorer")
+            .context_menu(|ui| {
+                if ui.button("Abrir no Explorer").clicked() {
+                    open_in_explorer(&node.path);
+                    ui.close();
+                }
+            });
     }
 
     if node.expanded {
