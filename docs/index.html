@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiskLens — Analisador de Espaço em Disco para Windows</title>
+  <meta name="description" content="Analisador de disco nativo em Rust com interface Orbital Telemetry, Treemap 2D interativo, cálculo real de clusters de 4 KB e instalador Windows." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='%230B1325' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M19.5 44.5 A18 18 0 1 1 44.5 19.5' fill='none' stroke='%2322D3EE' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M46.5 22.5 A18 18 0 0 1 44.5 44.5' fill='none' stroke='%23F59E0B' stroke-width='5.2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2310203E' stroke='%2322D3EE' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23E0FAFF'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-void: #060a13;
+      --bg-rail: #090f1d;
+      --bg-surface: #0e1628;
+      --bg-elevated: #142038;
+      --border-subtle: #1b2a47;
+      --border-strong: #2a4068;
+      --border-specular: rgba(56, 189, 248, 0.38);
+      --ink-primary: #eef4ff;
+      --ink-secondary: #98adce;
+      --ink-muted: #768bae;
+      --ink-on-cyan: #05101c;
+      --cyan: #22d3ee;
+      --cyan-bright: #67e8f9;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --emerald: #10e5a0;
+      --coral: #fb7185;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-void);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 15, 29, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      color: var(--ink-muted);
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover { color: var(--ink-primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--ink-on-cyan);
+    }
+
+    .btn-primary:hover {
+      background: var(--cyan-bright);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-specular);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .hero p {
+      margin: 0 0 26px;
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .specs-row strong {
+      color: var(--cyan-bright);
+      font-weight: 600;
+    }
+
+    /* App Preview Frame */
+    .preview-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .preview-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-rail);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .preview-titlebar .dot-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    .preview-body {
+      background: var(--bg-void);
+      padding: 14px;
+    }
+
+    .preview-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Fallback Interactive Telemetry Preview (shown if screenshot.png not yet placed) */
+    .fallback-ui {
+      display: none;
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.78rem;
+    }
+
+    .fallback-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      min-height: 290px;
+    }
+
+    .fallback-rail {
+      background: var(--bg-rail);
+      border-right: 1px solid var(--border-subtle);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vol-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-specular);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+    }
+
+    .vol-chip span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .vol-chip strong {
+      color: var(--coral);
+      font-size: 0.85rem;
+    }
+
+    .fallback-main {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .kpi-cell {
+      border-right: 1px solid var(--border-subtle);
+      padding-right: 8px;
+    }
+
+    .kpi-cell:last-child { border-right: none; }
+
+    .kpi-cell small {
+      display: block;
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+    }
+
+    .kpi-cell strong {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--cyan-bright);
+    }
+
+    .tree-mock {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .tree-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.55fr;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      align-items: center;
+    }
+
+    .tree-row:last-child { border-bottom: none; }
+
+    .bar-pill {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--cyan-dim);
+      border-bottom: 1.5px solid var(--cyan);
+      color: var(--ink-primary);
+      display: inline-block;
+    }
+
+    .bar-pill.hot {
+      background: var(--amber-dim);
+      border-bottom-color: var(--amber);
+    }
+
+    .treemap-mock {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      gap: 6px;
+      height: 70px;
+    }
+
+    .tm-box {
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      border: 1px solid;
+    }
+
+    /* Section Grid */
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      margin: 0 0 24px;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .feature-cell {
+      padding: 22px;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .feature-cell:nth-child(3n) { border-right: none; }
+    .feature-cell:nth-last-child(-n+3) { border-bottom: none; }
+
+    .feature-cell h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .feature-cell p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .tag-mono {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+    }
+
+    /* Interactive Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+      background: var(--bg-rail);
+    }
+
+    .tab-btn.active {
+      color: var(--ink-primary);
+      background: var(--bg-elevated);
+      border-bottom-color: var(--cyan);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .code-box {
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--cyan-bright);
+      overflow-x: auto;
+      margin: 12px 0 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-rail);
+      padding: 24px 0;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .telemetry-grid { grid-template-columns: 1fr; }
+      .feature-cell { border-right: none; }
+      .feature-cell:nth-last-child(-n+3) { border-bottom: 1px solid var(--border-subtle); }
+      .feature-cell:last-child { border-bottom: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="#">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="14" fill="#0B1325" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2" />
+          <path d="M19.5 44.5 A18 18 0 1 1 44.5 19.5" fill="none" stroke="#22D3EE" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M46.5 22.5 A18 18 0 0 1 44.5 44.5" fill="none" stroke="#F59E0B" stroke-width="5.2" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="5" fill="#10203E" stroke="#22D3EE" stroke-width="2" />
+          <circle cx="32" cy="32" r="2.2" fill="#E0FAFF" />
+        </svg>
+        <span>DiskLens</span>
+        <span class="brand-sub">Telemetria de Armazenamento</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#recursos">Recursos</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#instalar">Download</a>
+        <a href="#apoiar">Apoiar</a>
+        <a href="https://github.com/andrefixplm/DiskLens" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <a class="btn btn-primary" href="https://github.com/andrefixplm/DiskLens/releases/latest">Baixar v1.0.0</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <div>
+        <h1>Saiba exatamente o que ocupa o seu disco, em milissegundos.</h1>
+        <p>
+          O <strong>DiskLens</strong> é um analisador de armazenamento nativo para Windows escrito em Rust.
+          Combine varredura multi-thread, cálculo exato de clusters de 4 KB, árvore ordenável e Mapa de Árvore 2D
+          em um único executável sem dependências externas.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/andrefixplm/DiskLens/releases/latest">
+            Baixar Instalador (.exe)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/andrefixplm/DiskLens/releases/latest">
+            Versão Portátil (.zip)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/andrefixplm/DiskLens" target="_blank" rel="noopener">
+            Ver Código-Fonte
+          </a>
+        </div>
+
+        <div class="specs-row">
+          <span><strong>Rust 2021</strong> + egui 0.32</span>
+          <span><strong>4 KB</strong> cluster math</span>
+          <span><strong>x64</strong> Windows nativo</span>
+          <span><strong>MIT</strong> Open Source</span>
+        </div>
+      </div>
+
+      <div class="preview-shell">
+        <div class="preview-titlebar">
+          <div class="dot-row">
+            <span class="status-dot"></span>
+            <span>DiskLens — Telemetria de Armazenamento &amp; Dashboards</span>
+          </div>
+          <span style="font-family: var(--font-mono); color: var(--ink-muted);">Cluster 4096 B</span>
+        </div>
+        <div class="preview-body">
+          <img
+            id="app-screenshot"
+            src="./assets/screenshot.png"
+            alt="Captura de tela real do DiskLens em execução no Windows"
+            onerror="this.style.display='none'; document.getElementById('fallback-preview').style.display='block';"
+          />
+          <div id="fallback-preview" class="fallback-ui">
+            <div class="fallback-grid">
+              <div class="fallback-rail">
+                <div style="font-weight: 600; color: var(--ink-secondary);">Volumes Montados</div>
+                <div class="vol-chip">
+                  <strong>97% · C:\</strong>
+                  <span>26.6 GB livres · NTFS</span>
+                </div>
+                <div class="vol-chip" style="border-color: var(--border-subtle);">
+                  <strong style="color: var(--cyan);">64% · D:\</strong>
+                  <span>360 GB livres · NTFS</span>
+                </div>
+              </div>
+              <div class="fallback-main">
+                <div class="kpi-strip">
+                  <div class="kpi-cell"><small>Alocado em Disco</small><strong>538.1 GB</strong></div>
+                  <div class="kpi-cell"><small>Tamanho Lógico</small><strong style="color: var(--emerald);">536.1 GB</strong></div>
+                  <div class="kpi-cell"><small>Maior Hotspot</small><strong style="color: var(--amber);">DEV (93.1 GB)</strong></div>
+                </div>
+                <div class="tree-mock">
+                  <div class="tree-row" style="color: var(--ink-muted); background: var(--bg-rail);">
+                    <span>Nome da Pasta</span><span style="text-align:right;">Alocado</span><span style="text-align:right;">% Pai</span>
+                  </div>
+                  <div class="tree-row">
+                    <span><span class="bar-pill hot">DEV</span></span>
+                    <span style="text-align:right; color: var(--cyan-bright);">93.1 GB</span>
+                    <span style="text-align:right; color: var(--amber);">17.3%</span>
+                  </div>
+                  <div class="tree-row">
+                    <span><span class="bar-pill hot">MIDIAS</span></span>
+                    <span style="text-align:right; color: var(--cyan-bright);">86.2 GB</span>
+                    <span style="text-align:right; color: var(--amber);">16.0%</span>
+                  </div>
+                  <div class="tree-row">
+                    <span><span class="bar-pill">Users</span></span>
+                    <span style="text-align:right; color: var(--cyan-bright);">59.4 GB</span>
+                    <span style="text-align:right; color: var(--ink-secondary);">11.0%</span>
+                  </div>
+                </div>
+                <div class="treemap-mock">
+                  <div class="tm-box" style="background: rgba(34,211,238,0.22); border-color: #22d3ee;">DEV · 17%</div>
+                  <div class="tm-box" style="background: rgba(16,229,160,0.22); border-color: #10e5a0;">MIDIAS · 16%</div>
+                  <div class="tm-box" style="background: rgba(245,158,11,0.22); border-color: #f59e0b;">LLMS · 15%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <h2>Telemetria feita para leitura imediata</h2>
+      <p class="section-lead">
+        Sem fitas de opções confusas nem processos em segundo plano. Cada painel responde onde está o espaço ocupado e o que merece limpeza.
+      </p>
+
+      <div class="telemetry-grid">
+        <div class="feature-cell">
+          <span class="tag-mono">01 · RADAR ORBITAL</span>
+          <h3>Medidores de Volume 270°</h3>
+          <p>Todos os volumes montados aparecem na barra lateral com arco radial de ocupação codificado por limiar (ciano, âmbar e coral).</p>
+        </div>
+        <div class="feature-cell">
+          <span class="tag-mono">02 · PRECISÃO NTFS</span>
+          <h3>Alocado vs. Tamanho Lógico</h3>
+          <p>Aplica o arredondamento real de clusters de 4096 B para expor desperdício de slack e diretórios com caminhos acima de 260 caracteres.</p>
+        </div>
+        <div class="feature-cell">
+          <span class="tag-mono">03 · HOTSPOTS</span>
+          <h3>Barras Bioluminescentes</h3>
+          <p>Subdiretórios com 15% ou mais da pasta pai ganham destaque automático em âmbar solar para você bater o olho e identificar gargalos.</p>
+        </div>
+        <div class="feature-cell">
+          <span class="tag-mono">04 · DOCK VISUAL</span>
+          <h3>Treemap 2D Sincronizado</h3>
+          <p>Clique em qualquer bloco do Mapa de Árvore 2D para selecionar na árvore hierárquica, ou dê duplo clique para abrir direto no Explorer.</p>
+        </div>
+        <div class="feature-cell">
+          <span class="tag-mono">05 · AUDITORIA</span>
+          <h3>Extensões, Idade &amp; Top 50</h3>
+          <p>Agrupa arquivos por categoria de extensão, faixas de idade de 1 dia a mais de 2 anos e lista os 50 maiores arquivos encontrados.</p>
+        </div>
+        <div class="feature-cell">
+          <span class="tag-mono">06 · INTEGRAÇÃO</span>
+          <h3>Botão Direito no Explorer</h3>
+          <p>O instalador adiciona "Analisar com DiskLens" ao menu de contexto de pastas e drives, iniciando a leitura instantaneamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitetura">
+      <h2>Instalação ou compilação em segundos</h2>
+      <p class="section-lead">Escolha entre o instalador completo para Windows, o executável portátil ou o build direto pelo Cargo.</p>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" onclick="openTab(event, 'tab-installer')">Instalador Windows</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-portable')">Portátil (.zip)</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-source')">Compilar do Zero</button>
+      </div>
+
+      <div id="tab-installer" class="tab-panel active">
+        <strong>Instalação nativa via Inno Setup (sem exigir privilégios de administrador)</strong>
+        <p style="margin: 6px 0 0; color: var(--ink-secondary);">
+          Inclui atalho no Menu Iniciar, ícone opcional na Área de Trabalho e integração com o botão direito do Windows Explorer.
+        </p>
+        <div class="code-box">DiskLens-Setup-1.0.0.exe  →  Analisar com DiskLens diretamente em qualquer pasta</div>
+      </div>
+
+      <div id="tab-portable" class="tab-panel">
+        <strong>Binário único sem registro no sistema</strong>
+        <p style="margin: 6px 0 0; color: var(--ink-secondary);">
+          Ideal para pendrives de diagnóstico e máquinas onde você não quer instalar programas.
+        </p>
+        <div class="code-box">disklens.exe "C:\PastaAlvo"</div>
+      </div>
+
+      <div id="tab-source" class="tab-panel">
+        <strong>Build completo em Rust + geração automática do instalador</strong>
+        <p style="margin: 6px 0 0; color: var(--ink-secondary);">
+          O script <code>build.rs</code> sintetiza o ícone multi-resolução e o PowerShell empacota o ZIP e o Setup.exe em <code>dist/</code>.
+        </p>
+        <pre class="code-box">git clone https://github.com/andrefixplm/DiskLens.git
+cd DiskLens
+.\installer\build_installer.ps1</pre>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+        <div>
+          <h2>Pronto para limpar espaço de verdade?</h2>
+          <p class="section-lead" style="margin-bottom: 0;">Código aberto sob licença MIT, compilado em código de máquina nativo para Windows x64.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn btn-primary" href="https://github.com/andrefixplm/DiskLens/releases/latest">Baixar Última Versão</a>
+          <a class="btn btn-secondary" href="https://github.com/andrefixplm/DiskLens" target="_blank" rel="noopener">Repositório GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apoiar">
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+        <div>
+          <h2 style="margin-bottom: 6px;">Apoie o desenvolvimento</h2>
+          <p class="section-lead" style="margin-bottom: 0;">
+            O DiskLens é gratuito e sem anúncios. Se ele foi útil no seu dia a dia, você pode pagar um café ou enviar um Pix para
+            <code style="font-family: var(--font-mono); color: var(--cyan-bright);">andre.fixplm@gmail.com</code>.
+          </p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <a class="btn" style="background: var(--amber); color: var(--ink-on-cyan);" href="https://buymeacoffee.com/andrefixplm" target="_blank" rel="noopener">
+            Buy Me a Coffee
+          </a>
+          <button type="button" class="btn btn-secondary" id="copy-pix-btn" onclick="copyPixKey()">
+            Copiar Pix
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>DiskLens · Rust + egui 0.32 · Licença MIT</span>
+      <span><a href="https://github.com/andrefixplm/DiskLens" target="_blank" rel="noopener">github.com/andrefixplm/DiskLens</a></span>
+    </div>
+  </footer>
+
+  <script>
+    function openTab(evt, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      evt.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function copyPixKey() {
+      const key = 'andre.fixplm@gmail.com';
+      const btn = document.getElementById('copy-pix-btn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(() => {
+          btn.textContent = 'Pix copiado!';
+          btn.style.borderColor = 'var(--emerald)';
+          btn.style.color = 'var(--emerald)';
+          setTimeout(() => {
+            btn.textContent = 'Copiar Pix';
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }, 2500);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Rust build artifacts
+/app/target/
+**/target/
+
+# Release & installer outputs
+/dist/
+
+# Local runtime exports & temporary analysis artifacts
+scan_export_report.json
+/investigation.cany/
+/checks/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/

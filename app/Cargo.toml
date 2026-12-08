@@ -1,7 +1,12 @@
 [package]
 name = "treesize-light"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
+build = "build.rs"
+
+[[bin]]
+name = "disklens"
+path = "src/main.rs"
 
 [dependencies]
 eframe = "0.32.3"
@@ -13,6 +18,10 @@ walkdir = "2.5.0"
 chrono = "0.4"
 sysinfo = "0.33.1"
 rfd = "0.15"
+
+[build-dependencies]
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+winresource = "0.1"
 
 [profile.dev]
 opt-level = 2 # ponytail: scan em debug é lento demais
