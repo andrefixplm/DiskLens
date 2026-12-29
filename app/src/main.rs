@@ -12,6 +12,7 @@ use std::sync::mpsc::{self, Receiver};
 use std::thread;
 use std::time::{Duration, Instant};
 
+mod abertura;
 mod scan;
 // ponytail: contador global (um scan por vez, botões ficam desabilitados durante o scan)
 use scan::{scan_directory_sync, DirNode, ScanReport, SCAN_SEEN};
@@ -505,10 +506,16 @@ pub struct DiskAnalyzerApp {
     pub screenshot_target: Option<PathBuf>,
     pub frame_count: u32,
     pub screenshot_requested: bool,
+    /// Abertura Andreunix (splash e som), igual em todos os apps. `None` depois que termina.
+    abertura: Option<abertura::Abertura>,
 }
 
 impl DiskAnalyzerApp {
-    pub fn new(screenshot_target: Option<PathBuf>, initial_scan_path: Option<PathBuf>) -> Self {
+    pub fn new(
+        ctx: &egui::Context,
+        screenshot_target: Option<PathBuf>,
+        initial_scan_path: Option<PathBuf>,
+    ) -> Self {
         let disks = Disks::new_with_refreshed_list();
         let mut volumes = Vec::new();
         for d in disks.list() {
@@ -595,12 +602,41 @@ impl DiskAnalyzerApp {
             screenshot_target,
             frame_count: 0,
             screenshot_requested: false,
+            abertura: None,
         };
 
         if !is_screenshot {
             if let Some(target_dir) = initial_scan_path {
                 app.trigger_scan(target_dir.to_string_lossy().to_string());
             }
+        }
+
+        // Na captura de tela a abertura só aparece com um quadro fixo pedido por variável de ambiente.
+        let nova = abertura::Abertura::nova(
+            abertura::Marca {
+                nome: "DiskLens",
+                versao: format!("v{}", env!("CARGO_PKG_VERSION")),
+                destaque: colors::CYAN,
+                linhas: vec![
+                    match app.volumes.len() {
+                        1 => "vol  1 volume montado".to_string(),
+                        n => format!("vol  {n} volumes montados"),
+                    },
+                    "ler  leitura completa, sem limite de arquivos".to_string(),
+                    if app.is_scanning {
+                        "run  análise iniciada".to_string()
+                    } else {
+                        "run  pronto para analisar".to_string()
+                    },
+                ],
+                fonte_titulo: egui::FontFamily::Name(theme::FONTE_ABERTURA.into()),
+                fonte_mono: egui::FontFamily::Monospace,
+                logo: load_andreunix_logo(ctx),
+            },
+            !is_screenshot,
+        );
+        if !is_screenshot || nova.quadro_fixo() {
+            app.abertura = Some(nova);
         }
 
         app
@@ -656,6 +692,13 @@ impl DiskAnalyzerApp {
 // ============================================================================
 
 impl eframe::App for DiskAnalyzerApp {
+    fn raw_input_hook(&mut self, _ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        // Clique, Esc e M durante a abertura não chegam ao que está por baixo.
+        if let Some(abertura) = &mut self.abertura {
+            abertura.entrada(raw_input);
+        }
+    }
+
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         if self.is_scanning {
             ctx.request_repaint_after(Duration::from_millis(80));
@@ -768,6 +811,12 @@ impl eframe::App for DiskAnalyzerApp {
 
         if self.support_modal_open {
             self.render_support_dialog(ctx);
+        }
+
+        if let Some(abertura) = &mut self.abertura {
+            if !abertura.mostrar(ctx, ctx.screen_rect()) {
+                self.abertura = None;
+            }
         }
 
         // Handle `--screenshot <file.png>` option (~120 frames then save PNG and exit)
@@ -2935,6 +2984,19 @@ fn render_fallback_png(w: u32, h: u32) -> image::RgbaImage {
     img
 }
 
+fn load_andreunix_logo(ctx: &egui::Context) -> egui::TextureHandle {
+    let png = include_bytes!("../assets/abertura/andreunix-logo.png");
+    let img = image::load_from_memory(png)
+        .expect("logo embutido no executável")
+        .to_rgba8();
+    let size = [img.width() as usize, img.height() as usize];
+    ctx.load_texture(
+        "andreunix-logo",
+        egui::ColorImage::from_rgba_unmultiplied(size, &img),
+        egui::TextureOptions::LINEAR,
+    )
+}
+
 fn load_app_icon() -> egui::IconData {
     const RGBA: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/icon_64.rgba"));
     egui::IconData {
@@ -2982,6 +3044,7 @@ fn main() -> eframe::Result<()> {
             theme::install_fonts(&cc.egui_ctx);
             theme::apply_theme(&cc.egui_ctx);
             Ok(Box::new(DiskAnalyzerApp::new(
+                &cc.egui_ctx,
                 screenshot_target,
                 initial_scan_path,
             )))

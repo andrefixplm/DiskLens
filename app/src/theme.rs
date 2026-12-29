@@ -58,9 +58,22 @@ pub mod colors {
     ];
 }
 
+/// Space Grotesk Bold, só para a abertura Andreunix. O app continua em Segoe UI e Consolas.
+pub const FONTE_ABERTURA: &str = "andreunix-abertura";
+
 /// Loads crisp Windows system TTF faces (Segoe UI, Segoe UI Semibold, Consolas) with safe fallback.
 pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
+    fonts.font_data.insert(
+        FONTE_ABERTURA.to_owned(),
+        Arc::new(egui::FontData::from_static(include_bytes!(
+            "../assets/abertura/SpaceGrotesk-Bold.ttf"
+        ))),
+    );
+    fonts.families.insert(
+        FontFamily::Name(FONTE_ABERTURA.into()),
+        vec![FONTE_ABERTURA.to_owned()],
+    );
     let mut has_segoe = false;
     let mut has_semibold = false;
 
