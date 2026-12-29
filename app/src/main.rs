@@ -1,25 +1,25 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use chrono::{DateTime, Local};
 use eframe::egui::{
     self, Color32, CornerRadius, CursorIcon, Pos2, Rect, RichText, Sense, Stroke, StrokeKind, Vec2,
 };
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, VecDeque};
+use std::collections::VecDeque;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::Ordering;
 use std::sync::mpsc::{self, Receiver};
 use std::thread;
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant};
+
+mod scan;
+// ponytail: contador global (um scan por vez, botões ficam desabilitados durante o scan)
+use scan::{scan_directory_sync, DirNode, ScanReport, SCAN_SEEN};
 
 mod theme;
 use theme::colors;
 
-// ponytail: contador global (um scan por vez, botões ficam desabilitados durante o scan)
-static SCAN_SEEN: AtomicU64 = AtomicU64::new(0);
 use sysinfo::Disks;
-use walkdir::WalkDir;
 
 // ============================================================================
 // Mechanics & Constants from Decompiled Binary (app/MECHANICS.md & mechanics.json)
@@ -114,16 +114,6 @@ pub const fn bgr_to_color32(bgr: u32) -> Color32 {
     let g = ((bgr >> 8) & 0xFF) as u8;
     let b = ((bgr >> 16) & 0xFF) as u8;
     Color32::from_rgb(r, g, b)
-}
-
-/// Calculates allocated disk space using the cluster rounding formula from `function 0xc2b1e0` & `0xc2c220`.
-pub fn calculate_allocated_size(logical_size: u64, cluster_size: u64) -> u64 {
-    if logical_size == 0 {
-        0
-    } else {
-        let cs = cluster_size.max(512);
-        ((logical_size + cs - 1) / cs) * cs
-    }
 }
 
 /// Dark-calibrated luminous spectral palette for treemap, extensions, and age histograms.
@@ -235,112 +225,6 @@ pub enum DashboardTab {
     LargestFiles,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct FileEntry {
-    pub name: String,
-    pub path: String,
-    pub extension: String,
-    pub logical_size: u64,
-    pub allocated_size: u64,
-    pub modified_epoch_secs: u64,
-    pub age_days: u64,
-    pub exceeds_max_path: bool,
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct DirNode {
-    pub name: String,
-    pub path: String,
-    pub logical_size: u64,
-    pub allocated_size: u64,
-    pub file_count: u64,
-    pub folder_count: u64,
-    pub modified_epoch_secs: u64,
-    pub expanded: bool,
-    pub depth: usize,
-    pub children: Vec<DirNode>,
-    pub direct_files: Vec<FileEntry>,
-}
-
-impl DirNode {
-    pub fn modified_string(&self) -> String {
-        if self.modified_epoch_secs == 0 {
-            return "-".to_string();
-        }
-        let dt =
-            DateTime::<Local>::from(UNIX_EPOCH + Duration::from_secs(self.modified_epoch_secs));
-        dt.format("%Y-%m-%d %H:%M").to_string()
-    }
-
-    pub fn sort_recursive(&mut self, col: SortColumn, descending: bool) {
-        let parent_alloc = self.allocated_size.max(1);
-        self.children.sort_by(|a, b| {
-            let ord = match col {
-                SortColumn::Name => a.name.to_lowercase().cmp(&b.name.to_lowercase()),
-                SortColumn::Size => a.logical_size.cmp(&b.logical_size),
-                SortColumn::Allocated => a.allocated_size.cmp(&b.allocated_size),
-                SortColumn::PercentParent => {
-                    let pa = (a.allocated_size as f64) / (parent_alloc as f64);
-                    let pb = (b.allocated_size as f64) / (parent_alloc as f64);
-                    pa.partial_cmp(&pb).unwrap_or(std::cmp::Ordering::Equal)
-                }
-                SortColumn::Files => a.file_count.cmp(&b.file_count),
-                SortColumn::Folders => a.folder_count.cmp(&b.folder_count),
-                SortColumn::LastModified => a.modified_epoch_secs.cmp(&b.modified_epoch_secs),
-            };
-            if descending {
-                ord.reverse()
-            } else {
-                ord
-            }
-        });
-        for child in &mut self.children {
-            child.sort_recursive(col, descending);
-        }
-    }
-
-    pub fn set_expanded_to_depth(&mut self, max_depth: usize) {
-        self.expanded = self.depth < max_depth;
-        for child in &mut self.children {
-            child.set_expanded_to_depth(max_depth);
-        }
-    }
-}
-
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct ExtensionStat {
-    pub category: String,
-    pub extensions_summary: String,
-    pub logical_size: u64,
-    pub allocated_size: u64,
-    pub count: u64,
-}
-
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct AgeBucketStat {
-    pub label: String,
-    pub min_days: u64,
-    pub max_days: Option<u64>,
-    pub logical_size: u64,
-    pub allocated_size: u64,
-    pub file_count: u64,
-}
-
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct ScanReport {
-    pub root_path: String,
-    pub scan_duration_ms: u64,
-    pub cluster_size: u64,
-    pub worker_threads: usize,
-    pub thread_priority: u32,
-    pub ssh_timeout_ms: u64,
-    pub long_paths_count: usize,
-    pub root_node: Option<DirNode>,
-    pub extension_stats: Vec<ExtensionStat>,
-    pub age_buckets: Vec<AgeBucketStat>,
-    pub top_files: Vec<FileEntry>,
-}
-
 #[derive(Clone, Debug)]
 pub struct VolumeCardInfo {
     pub mount_point: String,
@@ -349,469 +233,6 @@ pub struct VolumeCardInfo {
     pub total_space: u64,
     pub available_space: u64,
     pub cluster_size: u64,
-}
-
-// ============================================================================
-// Multi-Threaded Disk Scanner (using mechanics constants)
-// ============================================================================
-
-fn categorize_extension(ext: &str) -> &'static str {
-    match ext {
-        "exe" | "dll" | "sys" | "msi" | "bat" | "cmd" | "com" | "rlib" | "rmeta" | "pdb" | "o"
-        | "obj" | "lib" => "Executáveis & Binários (.exe, .dll, .rlib)",
-        "zip" | "7z" | "rar" | "tar" | "gz" | "bz2" | "xz" | "crate" | "cab" => {
-            "Compactados (.zip, .7z, .crate)"
-        }
-        "rs" | "c" | "cpp" | "h" | "py" | "js" | "ts" | "json" | "xml" | "toml" | "yaml"
-        | "yml" | "html" | "css" | "sql" | "pas" | "dfm" => {
-            "Código & Config (.xml, .json, .rs)"
-        }
-        "pdf" | "doc" | "docx" | "xls" | "xlsx" | "ppt" | "pptx" | "txt" | "md" | "rtf" | "csv"
-        | "chm" => "Documentos & Textos (.pdf, .md, .chm)",
-        "png" | "jpg" | "jpeg" | "gif" | "svg" | "ico" | "bmp" | "webp" | "mp4" | "mp3" | "wav"
-        | "avi" | "mkv" => "Mídia & Imagens (.png, .ico, .mp4)",
-        "log" | "tmp" | "bak" | "cache" | "dat" | "db" | "sqlite" | "jsonl" => {
-            "Dados, Logs & Cache (.db, .log, .jsonl)"
-        }
-        _ => "Outros Tipos de Arquivo",
-    }
-}
-
-pub fn scan_directory_sync(root_path: &Path, cluster_size: u64) -> ScanReport {
-    let start = std::time::Instant::now();
-    let now_secs = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_secs();
-
-    let mut top_entries = Vec::new();
-    let mut root_files = Vec::new();
-    let mut root_modified = 0u64;
-    let mut long_paths_count = 0usize;
-
-    if let Ok(read_dir) = fs::read_dir(root_path) {
-        for entry in read_dir.flatten() {
-            let path = entry.path();
-            if path.to_string_lossy().len() >= MAX_PATH_THRESHOLD {
-                long_paths_count += 1;
-            }
-            if let Ok(meta) = entry.metadata() {
-                let mtime = meta
-                    .modified()
-                    .ok()
-                    .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-                    .map(|d| d.as_secs())
-                    .unwrap_or(0);
-                root_modified = root_modified.max(mtime);
-                if meta.is_dir() {
-                    top_entries.push(path);
-                } else if meta.is_file() {
-                    let logical = meta.len();
-                    let allocated = calculate_allocated_size(logical, cluster_size);
-                    let ext = path
-                        .extension()
-                        .and_then(|e| e.to_str())
-                        .unwrap_or("")
-                        .to_lowercase();
-                    let age_days = now_secs.saturating_sub(mtime) / 86400;
-                    root_files.push(FileEntry {
-                        name: path
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .unwrap_or("file")
-                            .to_string(),
-                        path: path.to_string_lossy().to_string(),
-                        extension: ext,
-                        logical_size: logical,
-                        allocated_size: allocated,
-                        modified_epoch_secs: mtime,
-                        age_days,
-                        exceeds_max_path: path.to_string_lossy().len() >= MAX_PATH_THRESHOLD,
-                    });
-                }
-            }
-        }
-    }
-
-    let worker_count = MAXIMUM_THREADS.max(1);
-    let mut chunks: Vec<Vec<PathBuf>> = (0..worker_count).map(|_| Vec::new()).collect();
-    for (idx, p) in top_entries.into_iter().enumerate() {
-        chunks[idx % worker_count].push(p);
-    }
-
-    let mut handles = Vec::new();
-    for chunk in chunks {
-        handles.push(thread::spawn(move || {
-            let mut sub_nodes = Vec::new();
-            let mut all_files = Vec::new();
-            let mut long_cnt = 0usize;
-            for dir_path in chunk {
-                let (node, files, l_cnt) =
-                    build_dir_tree(&dir_path, 1, cluster_size, now_secs, 4, 25_000);
-                sub_nodes.push(node);
-                all_files.extend(files);
-                long_cnt += l_cnt;
-            }
-            (sub_nodes, all_files, long_cnt)
-        }));
-    }
-
-    let mut children = Vec::new();
-    let mut all_files = root_files.clone();
-    for h in handles {
-        if let Ok((sub_nodes, files, l_cnt)) = h.join() {
-            children.extend(sub_nodes);
-            all_files.extend(files);
-            long_paths_count += l_cnt;
-        }
-    }
-
-    let mut root_logical: u64 = root_files.iter().map(|f| f.logical_size).sum();
-    let mut root_allocated: u64 = root_files.iter().map(|f| f.allocated_size).sum();
-    let mut root_file_count: u64 = root_files.len() as u64;
-    let mut root_folder_count: u64 = children.len() as u64;
-
-    for ch in &children {
-        root_logical += ch.logical_size;
-        root_allocated += ch.allocated_size;
-        root_file_count += ch.file_count;
-        root_folder_count += ch.folder_count;
-        root_modified = root_modified.max(ch.modified_epoch_secs);
-    }
-
-    let root_name = root_path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| root_path.to_str().unwrap_or("Disco Local"))
-        .to_string();
-
-    let mut root_node = DirNode {
-        name: root_name,
-        path: root_path.to_string_lossy().to_string(),
-        logical_size: root_logical,
-        allocated_size: root_allocated,
-        file_count: root_file_count,
-        folder_count: root_folder_count,
-        modified_epoch_secs: root_modified,
-        expanded: true,
-        depth: 0,
-        children,
-        direct_files: root_files,
-    };
-
-    root_node.sort_recursive(SortColumn::from_id(SORT_COLUMN_ID), true);
-
-    let mut cat_map: HashMap<&'static str, (u64, u64, u64, HashMap<String, u64>)> = HashMap::new();
-    for f in &all_files {
-        let cat = categorize_extension(&f.extension);
-        let entry = cat_map
-            .entry(cat)
-            .or_insert_with(|| (0, 0, 0, HashMap::new()));
-        entry.0 += f.logical_size;
-        entry.1 += f.allocated_size;
-        entry.2 += 1;
-        let ext_label = if f.extension.is_empty() {
-            "(sem ext)".to_string()
-        } else {
-            format!(".{}", f.extension)
-        };
-        *entry.3.entry(ext_label).or_insert(0) += f.allocated_size;
-    }
-
-    let mut extension_stats: Vec<ExtensionStat> = cat_map
-        .into_iter()
-        .map(|(cat, (log_sz, alloc_sz, count, ext_counts))| {
-            let mut top_exts: Vec<(String, u64)> = ext_counts.into_iter().collect();
-            top_exts.sort_by(|a, b| b.1.cmp(&a.1));
-            let summary = top_exts
-                .into_iter()
-                .take(4)
-                .map(|(e, _)| e)
-                .collect::<Vec<_>>()
-                .join(", ");
-            ExtensionStat {
-                category: cat.to_string(),
-                extensions_summary: summary,
-                logical_size: log_sz,
-                allocated_size: alloc_sz,
-                count,
-            }
-        })
-        .collect();
-    extension_stats.sort_by(|a, b| b.allocated_size.cmp(&a.allocated_size));
-
-    // Exact decompiled file age intervals: 1, 7, 30, 182, 365, 730 days (`0x188d410`)
-    let bucket_defs: [(&str, u64, Option<u64>); 7] = [
-        ("< 24h (Hoje)", 0, Some(AGE_INTERVAL_DAYS_1)),
-        (
-            "1 a 7 dias",
-            AGE_INTERVAL_DAYS_1,
-            Some(AGE_INTERVAL_DAYS_2),
-        ),
-        (
-            "7 a 30 dias",
-            AGE_INTERVAL_DAYS_2,
-            Some(AGE_INTERVAL_DAYS_3),
-        ),
-        (
-            "1 a 6 meses (182d)",
-            AGE_INTERVAL_DAYS_3,
-            Some(AGE_INTERVAL_DAYS_4),
-        ),
-        (
-            "6 a 12 meses (365d)",
-            AGE_INTERVAL_DAYS_4,
-            Some(AGE_INTERVAL_DAYS_5),
-        ),
-        (
-            "1 a 2 anos (730d)",
-            AGE_INTERVAL_DAYS_5,
-            Some(AGE_INTERVAL_DAYS_6),
-        ),
-        ("> 2 anos (> 730d)", AGE_INTERVAL_DAYS_6, None),
-    ];
-
-    let mut age_buckets: Vec<AgeBucketStat> = bucket_defs
-        .iter()
-        .map(|(label, min_d, max_d)| AgeBucketStat {
-            label: (*label).to_string(),
-            min_days: *min_d,
-            max_days: *max_d,
-            logical_size: 0,
-            allocated_size: 0,
-            file_count: 0,
-        })
-        .collect();
-
-    for f in &all_files {
-        let d = f.age_days;
-        let idx = if d < AGE_INTERVAL_DAYS_1 {
-            0
-        } else if d < AGE_INTERVAL_DAYS_2 {
-            1
-        } else if d < AGE_INTERVAL_DAYS_3 {
-            2
-        } else if d < AGE_INTERVAL_DAYS_4 {
-            3
-        } else if d < AGE_INTERVAL_DAYS_5 {
-            4
-        } else if d < AGE_INTERVAL_DAYS_6 {
-            5
-        } else {
-            6
-        };
-        age_buckets[idx].logical_size += f.logical_size;
-        age_buckets[idx].allocated_size += f.allocated_size;
-        age_buckets[idx].file_count += 1;
-    }
-
-    all_files.sort_by(|a, b| b.allocated_size.cmp(&a.allocated_size));
-    let top_files = all_files.into_iter().take(50).collect();
-
-    ScanReport {
-        root_path: root_path.to_string_lossy().to_string(),
-        scan_duration_ms: start.elapsed().as_millis() as u64,
-        cluster_size,
-        worker_threads: MAXIMUM_THREADS,
-        thread_priority: THREAD_PRIORITY,
-        ssh_timeout_ms: SSH_TIMEOUT_MS,
-        long_paths_count,
-        root_node: Some(root_node),
-        extension_stats,
-        age_buckets,
-        top_files,
-    }
-}
-
-fn build_dir_tree(
-    dir_path: &Path,
-    depth: usize,
-    cluster_size: u64,
-    now_secs: u64,
-    max_tree_depth: usize,
-    max_entries: usize,
-) -> (DirNode, Vec<FileEntry>, usize) {
-    let name = dir_path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .unwrap_or("folder")
-        .to_string();
-
-    if depth >= max_tree_depth {
-        let mut log_sz = 0u64;
-        let mut alloc_sz = 0u64;
-        let mut f_cnt = 0u64;
-        let mut d_cnt = 0u64;
-        let mut max_mtime = 0u64;
-        let mut files = Vec::new();
-        let mut long_cnt = 0usize;
-
-        for (i, entry) in WalkDir::new(dir_path)
-            .follow_links(false)
-            .into_iter()
-            .flatten()
-            .enumerate()
-        {
-            if i > max_entries {
-                break;
-            }
-            SCAN_SEEN.fetch_add(1, Ordering::Relaxed);
-            let p = entry.path();
-            let is_long = p.to_string_lossy().len() >= MAX_PATH_THRESHOLD;
-            if is_long {
-                long_cnt += 1;
-            }
-            if let Ok(meta) = entry.metadata() {
-                let mtime = meta
-                    .modified()
-                    .ok()
-                    .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-                    .map(|d| d.as_secs())
-                    .unwrap_or(0);
-                max_mtime = max_mtime.max(mtime);
-                if meta.is_file() {
-                    let l = meta.len();
-                    let a = calculate_allocated_size(l, cluster_size);
-                    log_sz += l;
-                    alloc_sz += a;
-                    f_cnt += 1;
-                    let ext = p
-                        .extension()
-                        .and_then(|e| e.to_str())
-                        .unwrap_or("")
-                        .to_lowercase();
-                    files.push(FileEntry {
-                        name: p
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .unwrap_or("file")
-                            .to_string(),
-                        path: p.to_string_lossy().to_string(),
-                        extension: ext,
-                        logical_size: l,
-                        allocated_size: a,
-                        modified_epoch_secs: mtime,
-                        age_days: now_secs.saturating_sub(mtime) / 86400,
-                        exceeds_max_path: is_long,
-                    });
-                } else if meta.is_dir() && p != dir_path {
-                    d_cnt += 1;
-                }
-            }
-        }
-
-        return (
-            DirNode {
-                name,
-                path: dir_path.to_string_lossy().to_string(),
-                logical_size: log_sz,
-                allocated_size: alloc_sz,
-                file_count: f_cnt,
-                folder_count: d_cnt,
-                modified_epoch_secs: max_mtime,
-                expanded: false,
-                depth,
-                children: Vec::new(),
-                direct_files: Vec::new(),
-            },
-            files,
-            long_cnt,
-        );
-    }
-
-    let mut children = Vec::new();
-    let mut direct_files = Vec::new();
-    let mut collected_files = Vec::new();
-    let mut log_sz = 0u64;
-    let mut alloc_sz = 0u64;
-    let mut f_cnt = 0u64;
-    let mut d_cnt = 0u64;
-    let mut max_mtime = 0u64;
-    let mut long_cnt = 0usize;
-
-    if let Ok(rd) = fs::read_dir(dir_path) {
-        for entry in rd.flatten().take(400) {
-            SCAN_SEEN.fetch_add(1, Ordering::Relaxed);
-            let p = entry.path();
-            let is_long = p.to_string_lossy().len() >= MAX_PATH_THRESHOLD;
-            if is_long {
-                long_cnt += 1;
-            }
-            if let Ok(meta) = entry.metadata() {
-                let mtime = meta
-                    .modified()
-                    .ok()
-                    .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-                    .map(|d| d.as_secs())
-                    .unwrap_or(0);
-                max_mtime = max_mtime.max(mtime);
-                if meta.is_dir() {
-                    let (ch_node, ch_files, ch_long) = build_dir_tree(
-                        &p,
-                        depth + 1,
-                        cluster_size,
-                        now_secs,
-                        max_tree_depth,
-                        max_entries / 2,
-                    );
-                    log_sz += ch_node.logical_size;
-                    alloc_sz += ch_node.allocated_size;
-                    f_cnt += ch_node.file_count;
-                    d_cnt += 1 + ch_node.folder_count;
-                    max_mtime = max_mtime.max(ch_node.modified_epoch_secs);
-                    long_cnt += ch_long;
-                    children.push(ch_node);
-                    collected_files.extend(ch_files);
-                } else if meta.is_file() {
-                    let l = meta.len();
-                    let a = calculate_allocated_size(l, cluster_size);
-                    log_sz += l;
-                    alloc_sz += a;
-                    f_cnt += 1;
-                    let ext = p
-                        .extension()
-                        .and_then(|e| e.to_str())
-                        .unwrap_or("")
-                        .to_lowercase();
-                    let fe = FileEntry {
-                        name: p
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .unwrap_or("file")
-                            .to_string(),
-                        path: p.to_string_lossy().to_string(),
-                        extension: ext,
-                        logical_size: l,
-                        allocated_size: a,
-                        modified_epoch_secs: mtime,
-                        age_days: now_secs.saturating_sub(mtime) / 86400,
-                        exceeds_max_path: is_long,
-                    };
-                    direct_files.push(fe.clone());
-                    collected_files.push(fe);
-                }
-            }
-        }
-    }
-
-    (
-        DirNode {
-            name,
-            path: dir_path.to_string_lossy().to_string(),
-            logical_size: log_sz,
-            allocated_size: alloc_sz,
-            file_count: f_cnt,
-            folder_count: d_cnt,
-            modified_epoch_secs: max_mtime,
-            expanded: depth < 2,
-            depth,
-            children,
-            direct_files,
-        },
-        collected_files,
-        long_cnt,
-    )
 }
 
 // ============================================================================
@@ -857,15 +278,15 @@ pub fn compute_treemap_cells(
         }
     }
 
-    let direct_alloc: u64 = root.direct_files.iter().map(|f| f.allocated_size).sum();
-    let direct_log: u64 = root.direct_files.iter().map(|f| f.logical_size).sum();
+    let direct_alloc = root.direct_allocated_size;
+    let direct_log = root.direct_logical_size;
     if direct_alloc > 0 {
         items.push((
-            format!("[{} arquivos na raiz]", root.direct_files.len()),
+            format!("[{} arquivos na raiz]", root.direct_file_count),
             root.path.clone(),
             direct_alloc,
             direct_log,
-            root.direct_files.len() as u64,
+            root.direct_file_count,
             false,
             Vec::new(),
         ));
@@ -1249,15 +670,21 @@ impl eframe::App for DiskAnalyzerApp {
             if let Some(root) = &mut new_report.root_node {
                 root.sort_recursive(self.sort_col, self.sort_descending);
             }
+            let partial_note = match new_report.unreadable_count {
+                0 => String::new(),
+                1 => " · total parcial: 1 item sem acesso".to_string(),
+                n => format!(" · total parcial: {n} itens sem acesso"),
+            };
             self.status_message = format!(
-                "Análise concluída em {} ms — {} arquivos em {}",
+                "Análise concluída em {} ms — {} arquivos em {}{}",
                 new_report.scan_duration_ms,
                 new_report
                     .root_node
                     .as_ref()
                     .map(|r| r.file_count)
                     .unwrap_or(0),
-                new_report.root_path
+                new_report.root_path,
+                partial_note
             );
             self.selected_node_path = Some(new_report.root_path.clone());
             self.report = new_report;
@@ -1422,13 +849,19 @@ impl DiskAnalyzerApp {
                 );
             } else {
                 let (dot_rect, _) = ui.allocate_exact_size(Vec2::splat(10.0), Sense::hover());
-                ui.painter().circle_filled(
-                    dot_rect.center(),
-                    5.0,
-                    Color32::from_rgba_unmultiplied(16, 229, 160, 48),
-                );
+                // Total parcial (há itens sem acesso): ponto âmbar, no lugar do verde.
+                let (dot_color, halo_color) = if self.report.unreadable_count > 0 {
+                    (colors::AMBER, colors::AMBER.gamma_multiply(48.0 / 255.0))
+                } else {
+                    (
+                        colors::EMERALD,
+                        Color32::from_rgba_unmultiplied(16, 229, 160, 48),
+                    )
+                };
                 ui.painter()
-                    .circle_filled(dot_rect.center(), 2.8, colors::EMERALD);
+                    .circle_filled(dot_rect.center(), 5.0, halo_color);
+                ui.painter()
+                    .circle_filled(dot_rect.center(), 2.8, dot_color);
                 ui.label(
                     RichText::new(&self.status_message)
                         .font(theme::font_ui(11.5))
