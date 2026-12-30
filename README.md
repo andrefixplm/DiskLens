@@ -32,6 +32,7 @@ O **DiskLens** é um analisador de disco leve escrito em **Rust** puro com inter
 
 | Recurso | Descrição |
 | :--- | :--- |
+| **Contagem Completa** | Conta todos os arquivos de cada pasta, sem limite, e avisa quando o total é parcial porque alguma pasta não pôde ser lida. |
 | **Medidores Orbitais de Volume** | Barra lateral retrátil com todos os discos montados, arcos radiais de capacidade (270°) e lista de análises recentes (MRU). |
 | **Árvore Ordenável & Hotspots** | 7 colunas ordenáveis (`Nome`, `Tamanho`, `Alocado`, `Arquivos`, `Pastas`, `% do Pai`, `Modificado`), filtro instantâneo e destaque automático em âmbar para diretórios `>= 15%`. |
 | **Cálculo Real de Clusters (4 KB)** | Compara tamanho lógico vs. espaço alocado em disco e evidencia sobras de cluster (`slack`) e caminhos acima de 260 caracteres (`MAX_PATH`). |
@@ -44,12 +45,12 @@ O **DiskLens** é um analisador de disco leve escrito em **Rust** puro com inter
 ## Instalação
 
 ### 1. Instalador Windows (Recomendado)
-1. Baixe `DiskLens-Setup-1.0.0.exe` na página de [**Releases**](https://github.com/andrefixplm/DiskLens/releases/latest).
+1. Baixe `DiskLens-Setup-1.1.0.exe` na página de [**Releases**](https://github.com/andrefixplm/DiskLens/releases/latest).
 2. Execute o assistente (suporta instalação por usuário, sem necessidade de privilégios elevados).
 3. Opcionalmente mantenha marcada a opção **"Adicionar 'Analisar com DiskLens' ao menu de contexto do Explorer"** para analisar qualquer pasta ou unidade com o botão direito.
 
 ### 2. Versão Portátil
-1. Baixe `DiskLens-Portable-1.0.0-win64.zip` nas [**Releases**](https://github.com/andrefixplm/DiskLens/releases/latest).
+1. Baixe `DiskLens-Portable-1.1.0-win64.zip` nas [**Releases**](https://github.com/andrefixplm/DiskLens/releases/latest).
 2. Extraia e execute `disklens.exe`.
 
 ---
@@ -64,7 +65,7 @@ cd DiskLens\app
 cargo run --release
 ```
 
-Para gerar o executável release, o pacote portátil `.zip` e o instalador Inno Setup (`dist/DiskLens-Setup-1.0.0.exe`):
+Para gerar o executável release, o pacote portátil `.zip` e o instalador Inno Setup (`dist/DiskLens-Setup-1.1.0.exe`):
 
 ```powershell
 .\installer\build_installer.ps1
@@ -82,7 +83,9 @@ Para gerar o executável release, o pacote portátil `.zip` e o instalador Inno 
 │   ├── build.rs           # Gerador SDF do ícone multi-resolução + winresource
 │   ├── MECHANICS.md       # Especificação de fórmulas e métricas de análise
 │   └── src/
-│       ├── main.rs        # Scanner multi-thread, treemap 2D, tabelas e shell UI
+│       ├── main.rs        # Treemap 2D, tabelas e shell UI
+│       ├── scan.rs        # Leitura de pastas multi-thread e totais
+│       ├── abertura.rs    # Abertura Andreunix (animação e som)
 │       └── theme.rs       # Sistema visual Orbital Telemetry e primitivas vetoriais
 ├── installer/
 │   ├── disklens.iss       # Script do instalador Inno Setup 6

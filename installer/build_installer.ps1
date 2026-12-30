@@ -4,7 +4,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 $AppDir = Join-Path $Root 'app'
 $DistDir = Join-Path $Root 'dist'
 $IssPath = Join-Path $PSScriptRoot 'disklens.iss'
-$Version = '1.0.0'
+$Version = '1.1.0'
 
 Write-Host '=== DiskLens Release & Installer Builder ===' -ForegroundColor Cyan
 

@@ -1,8 +1,8 @@
 ; DiskLens — Inno Setup 6 Installer Script
-; Compiles to ..\dist\DiskLens-Setup-1.0.0.exe
+; Compiles to ..\dist\DiskLens-Setup-1.1.0.exe
 
 #define MyAppName "DiskLens"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppPublisher "DiskLens"
 #define MyAppURL "https://github.com/andrefixplm/DiskLens"
 #define MyAppExeName "disklens.exe"

@@ -4,7 +4,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 $RepoSlug = 'andrefixplm/DiskLens'
 $RemoteUrl = "https://github.com/$RepoSlug.git"
 $PagesUrl = 'https://andrefixplm.github.io/DiskLens/'
-$Version = '1.0.0'
+$Version = '1.1.0'
 $Tag = "v$Version"
 
 Write-Host "=== DiskLens Publicacao & Release ($RepoSlug) ===" -ForegroundColor Cyan
